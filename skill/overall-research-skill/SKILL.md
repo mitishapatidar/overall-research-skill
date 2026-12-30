@@ -7,7 +7,7 @@ description: Comprehensive, evidence-grounded workflow for planning, structuring
 
 An evidence-grounded, modular workflow for planning, drafting, reviewing, and formatting research papers without fabricating data or citations.
 
-> **Build status:** `v1.4.0` — core workflow, 10 reference modules (incl. `research-workflow-and-presentations.md` and `user-patterns.md`), 7 original multi-discipline section guides (`references/section-guides/`), 36 MIT-attributed English ML/CV/NLP reference templates & micro-examples (`references/ml-writing-pack/`), independent 5-dimension reviewer prompt + Codex metadata, 3 starter templates, 2 stdlib Python scripts, unit tests, CI, and `evals/evals.json`.
+> **Build status:** `v1.5.0` — core workflow, 11 reference modules (incl. `open-access-best-practices.md`, `research-workflow-and-presentations.md`, and `user-patterns.md`), 7 original multi-discipline section guides (`references/section-guides/`), 36 MIT-attributed English ML/CV/NLP reference templates & micro-examples (`references/ml-writing-pack/`), independent 5-dimension reviewer prompt + Codex metadata, 3 starter templates, 2 stdlib Python scripts, unit tests, CI, and `evals/evals.json`.
 
 ## Core Principles (Why These Rules Exist)
 
@@ -91,6 +91,7 @@ Load only the reference file matching the current task once it is marked `[ready
 | `references/paper-types-theory-humanities.md` | Theoretical/conceptual papers, MLA 9, Chicago 18 | `[ready]` |
 | `references/citation-and-formatting.md` | Citation styles, BibTeX/LaTeX `.tex`/`.bib`, Markdown, DOCX/Pandoc, optional Consensus MCP | `[ready]` |
 | `references/ethics-authorship-ai.md` | ICMJE authorship, CRediT (14 roles), COPE/IEEE/ACM/ICMJE AI disclosure matrix, ethics checklist | `[ready]` |
+| `references/open-access-best-practices.md` | Distilled CC BY *PLOS Comput Biol* rules: structuring (`C–C–C`), literature reviews, reproducibility, figures | `[ready]` |
 | `references/research-workflow-and-presentations.md` | Idea screening, 10-stage workflow, experiment/failure log, reproduction, weekly PPT/demo guide, 9 researcher links | `[ready]` |
 | `references/user-patterns.md` | Patterns extracted strictly from user-supplied docs, videos, and papers | `[active — 2 notes logged]` |
 | `references/section-guides/` | 7 original per-section writing & flow guides (load only 1 needed guide per edit target) | `[ready]` |

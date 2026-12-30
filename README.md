@@ -21,7 +21,7 @@ flowchart LR
     G5 --> G6["Gate 6: Format & Handoff"]
 
     subgraph LoadOnDemand["Progressive Disclosure (Load Only What Is Needed)"]
-        R1["references/*.md (10 modules)"]
+        R1["references/*.md (11 modules)"]
         R2["section-guides/ (7 original)"]
         R3["ml-writing-pack/ (36 MIT English)"]
         A1["agents/reviewer.md + assets/"]
@@ -48,6 +48,7 @@ flowchart LR
 | **Theory & Humanities** | Formal theorem/proof rigor, conceptual essays, MLA 9, Chicago 18 (Notes-Bibliography) | [`paper-types-theory-humanities.md`](./skill/overall-research-skill/references/paper-types-theory-humanities.md) |
 | **Ethics, Authorship & AI** | ICMJE 4 criteria, `CRediT` (14 roles), COPE / IEEE / ACM / ICMJE AI disclosure matrix | [`ethics-authorship-ai.md`](./skill/overall-research-skill/references/ethics-authorship-ai.md) |
 | **Citations & Outputs** | Markdown, LaTeX (`.tex` + `.bib`), DOCX (`pandoc --citeproc --reference-doc`), optional Consensus MCP/API | [`citation-and-formatting.md`](./skill/overall-research-skill/references/citation-and-formatting.md) |
+| **Open-Access Best Practices** | CC BY *PLOS Comput Biol* guides: paper structuring (`C–C–C`), literature reviews, reproducibility, figures | [`open-access-best-practices.md`](./skill/overall-research-skill/references/open-access-best-practices.md) |
 | **Full Research Lifecycle** | 3-stage readiness, 10-stage workflow, idea screening, experiment/failure log, weekly PPT/demo guide | [`research-workflow-and-presentations.md`](./skill/overall-research-skill/references/research-workflow-and-presentations.md) |
 | **Section Prose & Flow** | 7 original multi-discipline guides (`abstract`, `introduction`, `related-work`, `method`, `experiments-results`, `conclusion-limitations`, `paragraph-flow`) | [`references/section-guides/`](./skill/overall-research-skill/references/section-guides/) |
 | **ML/CV/NLP Examples** | 36 English guides & micro-examples (MIT-attributed pack; loaded one file at a time) | [`ml-writing-pack/examples/index.md`](./skill/overall-research-skill/references/ml-writing-pack/examples/index.md) |
@@ -101,7 +102,7 @@ python -m unittest discover -s tests -v
 ├── .github/workflows/ci.yml             # Cross-platform CI (validator, unit tests, LF check)
 ├── .gitattributes                       # Enforces LF line endings across OSes
 ├── .gitignore                           # Excludes secrets, private/, raw-sources/, build outputs
-├── CHANGELOG.md                         # Release history (current: v1.4.0)
+├── CHANGELOG.md                         # Release history (current: v1.5.0)
 ├── CONTRIBUTING.md                      # Source, copyright, privacy, and check guidelines
 ├── tests/                               # Stdlib unittest suite for scripts
 └── skill/overall-research-skill/
@@ -111,7 +112,7 @@ python -m unittest discover -s tests -v
     │   └── reviewer.md                  # Independent audit & 5-dimension adversarial prompt
     ├── assets/                          # Evidence matrix, outline, and submission checklists
     ├── evals/evals.json                 # Evaluation prompts (excluded from .skill packages)
-    ├── references/                      # 10 modules + section-guides/ + ml-writing-pack/
+    ├── references/                      # 11 modules + section-guides/ + ml-writing-pack/
     └── scripts/                         # validate_skill.py, audit_draft.py
 ```
 
@@ -119,7 +120,7 @@ python -m unittest discover -s tests -v
 
 ## Optional Literature Sources
 
-This skill works with user-supplied PDFs/notes and open scholarly databases (arXiv, PubMed / Europe PMC, Crossref). For semantic peer-reviewed search, [Consensus](https://consensus.app/) offers a remote MCP server (`https://mcp.consensus.app/mcp`, OAuth) and REST API (`https://api.consensus.app/v1/search`)—both require your own account and are strictly optional. Never commit API keys to Git.
+This skill works with user-supplied PDFs/notes and **free, no-key scholarly APIs**: [OpenAlex](https://docs.openalex.org/), [Crossref](https://github.com/CrossRef/rest-api-doc), [Europe PMC](https://europepmc.org/RestfulWebService), and [arXiv](https://info.arxiv.org/help/api/index.html) (Google Scholar has no official free public API and should not be scraped). For semantic peer-reviewed search, [Consensus](https://consensus.app/) offers an optional remote MCP server (`https://mcp.consensus.app/mcp`, OAuth) and REST API (`https://api.consensus.app/v1/search`) requiring your own account. Never commit API keys to Git.
 
 ## Privacy & Third-Party Attribution
 

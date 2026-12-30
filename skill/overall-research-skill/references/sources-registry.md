@@ -41,6 +41,26 @@ This file tracks every public research-writing standard referenced by `overall-r
 | **Pandoc User's Guide** | Official manual (`--citeproc`, `--csl`, `--reference-doc`) | Markdown → DOCX/PDF/LaTeX conversion workflow | https://pandoc.org/MANUAL.html | Documentation / open-source Pandoc tooling | Summarize CLI workflow + link |
 | **Zotero Style Repository** | CSL repository | Official CSL citation style downloads | https://www.zotero.org/styles | Individual CSL files carry their own licenses | Link only |
 
+## Open-Access Peer-Reviewed Writing & Rigor Papers (CC BY)
+
+| Article | Citation / DOI | License | Where Applied |
+| :--- | :--- | :--- | :--- |
+| **Ten simple rules for structuring papers** | Mensh & Kording (2017), *PLOS Comput Biol* 13(9):e1005619 — https://doi.org/10.1371/journal.pcbi.1005619 | CC BY | [open-access-best-practices.md](./open-access-best-practices.md) |
+| **Ten Simple Rules for Writing a Literature Review** | Pautasso (2013), *PLOS Comput Biol* 9(7):e1003149 — https://doi.org/10.1371/journal.pcbi.1003149 | CC BY | [open-access-best-practices.md](./open-access-best-practices.md) |
+| **Ten Simple Rules for Reproducible Computational Research** | Sandve et al. (2013), *PLOS Comput Biol* 9(10):e1003285 — https://doi.org/10.1371/journal.pcbi.1003285 | CC BY | [open-access-best-practices.md](./open-access-best-practices.md) |
+| **Ten Simple Rules for Better Figures** | Rougier, Droettboom & Bourne (2014), *PLOS Comput Biol* 10(9):e1003833 — https://doi.org/10.1371/journal.pcbi.1003833 | CC BY | [open-access-best-practices.md](./open-access-best-practices.md) |
+
+## Free, No-Key Scholarly APIs (Literature Discovery)
+
+| Service | Base URL / Endpoint | Docs | Auth / Pacing Note |
+| :--- | :--- | :--- | :--- |
+| **OpenAlex** | `https://api.openalex.org` | https://docs.openalex.org/ | Free, no key required (optional free key raises daily quota) |
+| **Crossref** | `https://api.crossref.org` | https://github.com/CrossRef/rest-api-doc | Free, no key required (optional `mailto` for Polite Pool) |
+| **Europe PMC** | `https://www.ebi.ac.uk/europepmc/webservices/rest` | https://europepmc.org/RestfulWebService | Free, no key required |
+| **arXiv** | `https://export.arxiv.org/api/query` | https://info.arxiv.org/help/api/index.html | Free, no key required (polite ~3s pacing between requests) |
+
+*(Note: Google Scholar provides no official free public API and must not be scraped or bypassed past anti-bot gates.)*
+
 ## Optional Literature-Search Integrations
 
 | Service | Integration Type | Official URL / Endpoint | Auth / Terms Note |

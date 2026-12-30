@@ -2,6 +2,10 @@
 
 All notable changes to `overall-research-skill` are documented here.
 
+## v1.5.0 — 2026-12-31
+- Added `references/open-access-best-practices.md` distilled from four CC BY *PLOS Computational Biology* articles (Mensh & Kording 2017, Pautasso 2013, Sandve et al. 2013, Rougier et al. 2014) with verified DOIs.
+- Documented free, no-key scholarly APIs (OpenAlex, Crossref, Europe PMC, arXiv) in `sources-registry.md`, `citation-and-formatting.md`, and `README.md`, noting Google Scholar has no official free public API.
+
 ## v1.4.0 — 2026-12-31
 - Added permanent stdlib unit test suite under `tests/` (`test_audit_draft.py`, `test_validate_skill.py`).
 - Added cross-platform GitHub Actions CI workflow (`.github/workflows/ci.yml`, Ubuntu + Windows, Python 3.12).

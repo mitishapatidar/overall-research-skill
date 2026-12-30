@@ -70,7 +70,12 @@ pandoc input.md \
 
 This skill works with **any AI agent**, whether or not external plugins are connected:
 - **User-supplied sources**: PDFs, `.bib` files, exported CSVs, reading notes (highest priority ground truth).
-- **Open scholarly sources** (when available): arXiv, PubMed / Europe PMC, OpenAlex, Crossref DOI lookup, publisher pages.
+- **Free, no-key scholarly APIs** (when network tools are available):
+  - **OpenAlex**: `https://api.openalex.org` (docs: [docs.openalex.org](https://docs.openalex.org/))
+  - **Crossref**: `https://api.crossref.org` (docs: [CrossRef/rest-api-doc](https://github.com/CrossRef/rest-api-doc); optional `mailto` for Polite Pool)
+  - **Europe PMC**: `https://www.ebi.ac.uk/europepmc/webservices/rest` (docs: [europepmc.org/RestfulWebService](https://europepmc.org/RestfulWebService))
+  - **arXiv**: `https://export.arxiv.org/api/query` (docs: [info.arxiv.org/help/api](https://info.arxiv.org/help/api/index.html); polite ~3s pacing)
+  - *(Do **not** scrape Google Scholar or bypass anti-bot/CAPTCHA gates; Google Scholar has no official free public API.)*
 - **Optional Consensus MCP / REST API** (for semantic scholarly search across peer-reviewed literature):
   - Hosted MCP endpoint: `https://mcp.consensus.app/mcp` (OAuth login; docs at [docs.consensus.app/consensus-mcp](https://docs.consensus.app/consensus-mcp))
   - REST API: `https://api.consensus.app/v1/search` with `x-api-key: $CONSENSUS_API_KEY` (never commit API keys to Git!)
