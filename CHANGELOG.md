@@ -2,6 +2,10 @@
 
 All notable changes to `overall-research-skill` are documented here.
 
+## v1.6.0 — 2026-12-31
+- Added `skill/overall-research-skill/scripts/search_open_papers.py`: stdlib-only, zero-API-key CLI querying OpenAlex, Crossref (`type:journal-article`), Europe PMC, and arXiv with normalized Markdown/JSON output.
+- Added `tests/test_search_open_papers.py` (offline mocked tests for all 4 providers, abstract reconstruction, and error handling).
+
 ## v1.5.0 — 2026-12-31
 - Added `references/open-access-best-practices.md` distilled from four CC BY *PLOS Computational Biology* articles (Mensh & Kording 2017, Pautasso 2013, Sandve et al. 2013, Rougier et al. 2014) with verified DOIs.
 - Documented free, no-key scholarly APIs (OpenAlex, Crossref, Europe PMC, arXiv) in `sources-registry.md`, `citation-and-formatting.md`, and `README.md`, noting Google Scholar has no official free public API.

@@ -7,7 +7,7 @@ description: Comprehensive, evidence-grounded workflow for planning, structuring
 
 An evidence-grounded, modular workflow for planning, drafting, reviewing, and formatting research papers without fabricating data or citations.
 
-> **Build status:** `v1.5.0` — core workflow, 11 reference modules (incl. `open-access-best-practices.md`, `research-workflow-and-presentations.md`, and `user-patterns.md`), 7 original multi-discipline section guides (`references/section-guides/`), 36 MIT-attributed English ML/CV/NLP reference templates & micro-examples (`references/ml-writing-pack/`), independent 5-dimension reviewer prompt + Codex metadata, 3 starter templates, 2 stdlib Python scripts, unit tests, CI, and `evals/evals.json`.
+> **Build status:** `v1.6.0` — core workflow, 11 reference modules, 7 original multi-discipline section guides (`references/section-guides/`), 36 MIT-attributed English ML/CV/NLP reference templates & micro-examples (`references/ml-writing-pack/`), independent 5-dimension reviewer prompt + Codex metadata, 3 starter templates, 3 stdlib Python scripts (incl. free no-key `search_open_papers.py`), unit tests, CI, and `evals/evals.json`.
 
 ## Core Principles (Why These Rules Exist)
 
@@ -99,5 +99,5 @@ Load only the reference file matching the current task once it is marked `[ready
 | `agents/reviewer.md` | Independent rubric-based peer-review, citation-audit & 5-dimension adversarial prompt | `[ready]` |
 | `agents/openai.yaml` | Codex UI display metadata (`display_name`, `short_description`, `default_prompt`) | `[ready]` |
 | `assets/` | `evidence-matrix-template.md`, `outline-template.md`, `submission-checklist-template.md` | `[ready]` |
-| `scripts/` | `validate_skill.py` (skill/link/LF check), `audit_draft.py` (placeholders + `.bib` cross-check) | `[ready]` |
+| `scripts/` | `validate_skill.py` (skill/link/LF), `audit_draft.py` (placeholders + `.bib`), `search_open_papers.py` (free no-key OpenAlex/Crossref/Europe PMC/arXiv CLI) | `[ready]` |
 | `evals/` | Test prompts and assertions for verifying this skill (excluded from `.skill` package) | `[ready]` |

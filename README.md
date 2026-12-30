@@ -25,7 +25,7 @@ flowchart LR
         R2["section-guides/ (7 original)"]
         R3["ml-writing-pack/ (36 MIT English)"]
         A1["agents/reviewer.md + assets/"]
-        S1["scripts/validate_skill.py + audit_draft.py"]
+        S1["scripts/ (validate, audit, free search)"]
     end
 
     G2 -.-> R1
@@ -88,6 +88,9 @@ python skill/overall-research-skill/scripts/validate_skill.py skill/overall-rese
 # Audit a manuscript (.md or .tex) for unresolved placeholders and .bib mismatches
 python skill/overall-research-skill/scripts/audit_draft.py paper.md --bib references.bib
 
+# Search free, no-key scholarly APIs (openalex | crossref | europepmc | arxiv)
+python skill/overall-research-skill/scripts/search_open_papers.py "PRISMA 2020" --source europepmc --limit 3
+
 # Run the automated unit test suite (also run in CI on Ubuntu + Windows)
 python -m unittest discover -s tests -v
 ```
@@ -102,7 +105,7 @@ python -m unittest discover -s tests -v
 ├── .github/workflows/ci.yml             # Cross-platform CI (validator, unit tests, LF check)
 ├── .gitattributes                       # Enforces LF line endings across OSes
 ├── .gitignore                           # Excludes secrets, private/, raw-sources/, build outputs
-├── CHANGELOG.md                         # Release history (current: v1.5.0)
+├── CHANGELOG.md                         # Release history (current: v1.6.0)
 ├── CONTRIBUTING.md                      # Source, copyright, privacy, and check guidelines
 ├── tests/                               # Stdlib unittest suite for scripts
 └── skill/overall-research-skill/
@@ -113,7 +116,7 @@ python -m unittest discover -s tests -v
     ├── assets/                          # Evidence matrix, outline, and submission checklists
     ├── evals/evals.json                 # Evaluation prompts (excluded from .skill packages)
     ├── references/                      # 11 modules + section-guides/ + ml-writing-pack/
-    └── scripts/                         # validate_skill.py, audit_draft.py
+    └── scripts/                         # validate_skill.py, audit_draft.py, search_open_papers.py
 ```
 
 ---
