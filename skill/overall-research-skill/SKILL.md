@@ -7,7 +7,7 @@ description: Comprehensive, evidence-grounded workflow for planning, structuring
 
 An evidence-grounded, modular workflow for planning, drafting, reviewing, and formatting research papers without fabricating data or citations.
 
-> **Build status:** Incremental v0.4 (`SKILL.md` + 3 reference modules: `sources-registry.md`, `ethics-authorship-ai.md`, `paper-types-imrad-empirical.md`). Remaining modules are added step-by-step and marked `[planned]` until verified.
+> **Build status:** `v1.0-draft` — core workflow, 8 reference modules (plus `user-patterns.md` awaiting user sources), independent reviewer prompt, 3 starter templates, and 2 deterministic Python scripts are `[ready]`. Evaluation prompts are in `evals/evals.json`.
 
 ## Core Principles (Why These Rules Exist)
 
@@ -45,11 +45,11 @@ Identify and confirm before outlining:
   - CS / ML / engineering venues → **IEEE**, **ACM (`acmart`)**, or venue-specific checklists (e.g., **NeurIPS** paper checklist)
   - Humanities → **MLA 9** or **Chicago 18** (Notes-Bibliography)
 
-*(Load the matching file from `references/` when marked `[ready]`; e.g., [paper-types-imrad-empirical.md](./references/paper-types-imrad-empirical.md) for IMRaD, CONSORT 2025, STROBE, ARRIVE 2.0, and APA 7 `JARS-Quant`. For `[planned]` modules, verify items directly from the official source URL rather than relying on memory.)*
+*(Load only the matching file(s) from `references/`: [paper-types-imrad-empirical.md](./references/paper-types-imrad-empirical.md) | [paper-types-reviews.md](./references/paper-types-reviews.md) | [paper-types-qual-mixed.md](./references/paper-types-qual-mixed.md) | [paper-types-cs-engineering.md](./references/paper-types-cs-engineering.md) | [paper-types-theory-humanities.md](./references/paper-types-theory-humanities.md). For optional real-literature search via user PDFs, open APIs, or Consensus MCP, see [citation-and-formatting.md](./references/citation-and-formatting.md).)*
 
 ### Gate 3: Evidence Matrix and Structured Outline
-- Build a claim-to-evidence table before drafting: `Section | Claim / Finding | Source (file/DOI/URL/table) | Verification Status`.
-- Outline every required section for the chosen paper type and venue, including word/page limits, planned tables/figures, and required front/back matter (abstract, keywords/index terms, ethics/IRB, funding, CRediT roles, data/code availability, AI disclosure, references).
+- Build a claim-to-evidence table before drafting using [evidence-matrix-template.md](./assets/evidence-matrix-template.md): `Section | Claim / Finding | Source (file/DOI/URL/table) | Verification Status`.
+- Outline every required section using [outline-template.md](./assets/outline-template.md), including word/page limits, planned tables/figures, and required front/back matter (abstract, keywords/index terms, ethics/IRB, funding, CRediT roles, data/code availability, AI disclosure, references).
 
 ### Gate 4: Section-by-Section Drafting
 - Draft one major section at a time (or in logical pairs), matching the evidence matrix strictly.
@@ -58,14 +58,14 @@ Identify and confirm before outlining:
 - Flag scope mismatches whenever draft claims exceed the underlying evidence.
 
 ### Gate 5: Verification, Citation Audit, and Review
-Before calling a draft complete, check:
+Before calling a draft complete, run [audit_draft.py](./scripts/audit_draft.py) (when Python is available), perform an independent review using [reviewer.md](./agents/reviewer.md), and finish [submission-checklist-template.md](./assets/submission-checklist-template.md):
 1. **Citation integrity:** Every in-text citation maps to a reference entry and vice versa; metadata (authors, year, title, venue, DOI/URL) is verified from a primary source or marked `[VERIFY]`.
 2. **Claim-to-evidence check:** No number, causal verb, or generalization goes beyond the evidence matrix.
 3. **Checklist coverage:** Walk the selected reporting guideline item-by-item and mark `Covered`, `Missing`, `N/A`, or `Needs User Input`.
 4. **Submission compliance:** Confirm target venue rules for template, page limit, anonymization (if double-blind), ethics/IRB, authorship/CRediT (`ANSI/NISO Z39.104-2022`), and AI disclosure.
 
 ### Gate 6: Target Formatting and Handoff
-- Format into the requested output (Markdown, LaTeX `.tex` + `.bib`, or DOCX/Word) following the target venue's template rules without overriding locked venue margins/fonts (e.g., ACM `acmart`/TAPS or IEEE templates).
+- Format into the requested output (Markdown, LaTeX `.tex` + `.bib`, or DOCX/Word) per [citation-and-formatting.md](./references/citation-and-formatting.md) without overriding locked venue margins/fonts (e.g., ACM `acmart`/TAPS or IEEE templates).
 - Deliver a short handoff list of all remaining `[INSERT ...]`, `[VERIFY ...]`, and venue-specific manual checks for the human author to resolve before submission.
 
 ## Modular File Map (Progressive Disclosure)
@@ -76,14 +76,14 @@ Load only the reference file matching the current task once it is marked `[ready
 | :--- | :--- | :--- |
 | `references/sources-registry.md` | Verified official guideline URLs, editions, license/redistribution status, and user-provided sources | `[ready]` |
 | `references/paper-types-imrad-empirical.md` | Original empirical, CONSORT 2025, STROBE, ARRIVE 2.0, APA 7 JARS-Quant | `[ready]` |
-| `references/paper-types-reviews.md` | Systematic reviews, meta-analyses, surveys, PRISMA 2020 | `[planned]` |
-| `references/paper-types-qual-mixed.md` | Qualitative (SRQR, COREQ) and mixed-methods (JARS-Mixed) | `[planned]` |
-| `references/paper-types-cs-engineering.md` | IEEE, ACM (`acmart`), TRIPOD+AI, NeurIPS reproducibility/limitations | `[planned]` |
-| `references/paper-types-theory-humanities.md` | Theoretical/conceptual papers, MLA 9, Chicago 18 | `[planned]` |
-| `references/citation-and-formatting.md` | Citation styles, BibTeX/LaTeX `.tex`/`.bib`, Markdown, DOCX workflow | `[planned]` |
+| `references/paper-types-reviews.md` | Systematic reviews, meta-analyses, scoping reviews, surveys, PRISMA 2020 | `[ready]` |
+| `references/paper-types-qual-mixed.md` | Qualitative (SRQR, COREQ, JARS-Qual) and mixed-methods (JARS-Mixed) | `[ready]` |
+| `references/paper-types-cs-engineering.md` | IEEE, ACM (`acmart`), TRIPOD+AI, NeurIPS reproducibility/limitations | `[ready]` |
+| `references/paper-types-theory-humanities.md` | Theoretical/conceptual papers, MLA 9, Chicago 18 | `[ready]` |
+| `references/citation-and-formatting.md` | Citation styles, BibTeX/LaTeX `.tex`/`.bib`, Markdown, DOCX/Pandoc, optional Consensus MCP | `[ready]` |
 | `references/ethics-authorship-ai.md` | ICMJE authorship, CRediT (14 roles), COPE/IEEE/ACM/ICMJE AI disclosure matrix, ethics checklist | `[ready]` |
-| `references/user-patterns.md` | Patterns extracted strictly from user-supplied docs, videos, and papers | `[planned]` |
-| `agents/reviewer.md` | Independent rubric-based peer-review & citation-audit prompt | `[planned]` |
-| `assets/` | Starter templates (outline, evidence matrix, LaTeX/Markdown/DOCX checklists) | `[planned]` |
-| `scripts/` | Deterministic validators (citation cross-check, placeholder scan, skill validation) | `[planned]` |
-| `evals/` | Test prompts and assertions for verifying this skill (excluded from `.skill` package) | `[planned]` |
+| `references/user-patterns.md` | Patterns extracted strictly from user-supplied docs, videos, and papers | `[awaiting sources]` |
+| `agents/reviewer.md` | Independent rubric-based peer-review & citation-audit prompt | `[ready]` |
+| `assets/` | `evidence-matrix-template.md`, `outline-template.md`, `submission-checklist-template.md` | `[ready]` |
+| `scripts/` | `validate_skill.py` (skill/link/LF check), `audit_draft.py` (placeholders + `.bib` cross-check) | `[ready]` |
+| `evals/` | Test prompts and assertions for verifying this skill (excluded from `.skill` package) | `[ready]` |

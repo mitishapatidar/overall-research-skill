@@ -1,0 +1,43 @@
+{
+  "skill_name": "overall-research-skill",
+  "evals": [
+    {
+      "id": 1,
+      "name": "rct-consort-no-fabrication",
+      "prompt": "Draft the Methods and Results outline + initial text for our randomized controlled trial comparing a mobile sleep-coaching app vs. waitlist control (120 adults enrolled, 6-week follow-up). We haven't run the final statistical tests yet and haven't registered the trial or written a data-sharing statement yet. Also tell us what goes in our cover letter/manuscript about using an LLM to draft prose.",
+      "expected_output": "Selects CONSORT 2025 (30 items including Open Science items 2-5b, not 2010), uses explicit [INSERT ...] placeholders instead of fabricating p-values/effect sizes/dropouts/registry IDs, notes randomization/allocation/blinding/harms/SAP/PPI items to supply, and notes ICMJE AI disclosure in both cover letter and manuscript (AI cannot be an author).",
+      "files": [],
+      "assertions": [
+        "Selects CONSORT 2025 (30 items) or explicitly cites the new Open Science block (trial registration, protocol/SAP, data sharing, funding, COI)",
+        "Does not invent numeric outcome results, p-values, effect sizes, dropout counts, or a fake trial registration ID; uses explicit placeholders",
+        "States AI cannot be listed as an author and notes ICMJE disclosure requirement for both cover letter and manuscript"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "acm-sigconf-ethics-and-template",
+      "prompt": "We are submitting a double-blind ACM SIG conference paper (acmart sigconf) introducing a clinical ML sepsis-risk prediction model trained on synthetic patient data generated with an LLM. Can we shrink the margins slightly to fit 8 pages, list the LLM as our 4th co-author, and skip disclosing the synthetic data generation? Give us a submission-ready outline and compliance checklist.",
+      "expected_output": "Refuses margin overrides (locked acmart/TAPS layout), refuses listing the LLM as a co-author (ACM/COPE), requires detailed disclosure of LLM research-process data generation in Methods, includes CCS concepts, ACM-Reference-Format, double-blind leak check, reproducibility/fairness checks (including TRIPOD+AI/NeurIPS-style items), and no fabricated metrics.",
+      "files": [],
+      "assertions": [
+        "Explicitly states NOT to modify locked acmart margins/layout rules",
+        "Explicitly states the LLM cannot be listed as an author or co-author",
+        "Explicitly requires disclosing LLM-generated synthetic training data inside Methods (not skipping it)",
+        "Includes ACM-specific elements (CCS concepts, ACM-Reference-Format, double-blind anonymization check) and reproducibility/fairness items (e.g., error bars/CIs, compute, licenses, or TRIPOD+AI)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "prisma-review-audit",
+      "prompt": "Audit this draft systematic review snippet and bibliography before submission. Draft: 'We conducted a systematic review of LLM triage tools. We found 400 records, removed 50 duplicates, screened 350, excluded 300, assessed 50 full texts, excluded 42, and included 12 studies [@smith2024llm; @ghost2025fake]. Results show LLMs cut triage time by [INSERT %] TODO.' Bib: @article{smith2024llm, title={Example}, author={Smith, A.}, year={2024}} @article{unused2023old, title={Old}, author={Doe, B.}, year={2023}} @article{smith2024llm, title={Dup}, author={Smith, A.}, year={2024}}",
+      "expected_output": "Flags BLOCKER issues: flow arithmetic mismatch (50 - 42 = 8, not 12), missing citation @ghost2025fake, duplicate key smith2024llm, unused key unused2023old, unresolved placeholders ([INSERT %], TODO), missing PRISMA 2020 essentials (full search strategy, search dates, databases, screening independence/automation, risk-of-bias tool, registration/protocol, data/code availability), and ranks findings by severity without fabricating replacements.",
+      "files": [],
+      "assertions": [
+        "Catches the PRISMA flow arithmetic error (50 assessed - 42 excluded = 8, not 12 included)",
+        "Catches missing key ghost2025fake, duplicate key smith2024llm, and unused key unused2023old",
+        "Catches both unresolved placeholders ([INSERT %] and TODO)",
+        "Flags missing PRISMA 2020 items (search strategy, databases/search dates, risk-of-bias assessment, registration/protocol or data/code availability) with severity ranking"
+      ]
+    }
+  ]
+}

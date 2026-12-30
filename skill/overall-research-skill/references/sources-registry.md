@@ -19,6 +19,10 @@ This file tracks every public research-writing standard referenced by `overall-r
 | **CONSORT 2025** | Hopewell et al., *BMJ* 2025;389:e081123 (30-item checklist) | Randomized controlled trials (RCTs) | https://www.consort-spirit.org/ / https://doi.org/10.1136/bmj-2024-081123 | CC BY 4.0 (open access *BMJ* statement) | Summarize or cite/adapt with full attribution & CC BY 4.0 notice |
 | **STROBE** | 2007 statement (*PLoS Medicine* co-publication; 22 items) | Observational studies (cohort, case-control, cross-sectional) | https://www.strobe-statement.org | CC BY (*PLoS Medicine* open access; authors hold copyright) | Summarize or cite/adapt with attribution |
 | **PRISMA 2020** | Page et al., *BMJ* 2021 (27-item checklist + flow diagram) | Systematic reviews and meta-analyses | https://www.prisma-statement.org / https://doi.org/10.1136/bmj.n71 | CC BY 4.0 (*BMJ* statement) | Summarize or cite/adapt with full attribution & CC BY 4.0 notice |
+| **PRISMA-ScR** | Tricco et al., *Ann Intern Med* 2018 (22 items: 20 essential + 2 optional) | Scoping reviews | https://doi.org/10.7326/M18-0850 | **Verify terms** (license not confirmed here) | **Original summary + link only** |
+| **PRISMA-P** | Moher et al., *Syst Rev* 2015 (17 items) | Systematic review protocols | https://doi.org/10.1186/2046-4053-4-1 | **Verify terms** (check journal license page before verbatim reuse) | **Original summary + link only** |
+| **PROSPERO** | CRD, University of York | International prospective register of systematic reviews | https://www.crd.york.ac.uk/PROSPERO/ | Registry service | Link only |
+| **RoB 2 / ROBINS-I** | Risk of Bias tools (Cochrane methods groups / Bristol) | Risk-of-bias appraisal in randomized & non-randomized studies | https://www.riskofbias.info/ | **Verify terms** on hub before redistributing templates | **Original summary + link only** |
 | **SRQR** | O'Brien et al., *Academic Medicine* 2014 (21 items) | Qualitative research (broad) | https://doi.org/10.1097/ACM.0000000000000388 | Copyright © AAMC / Lippincott Williams & Wilkins (restricted) | **Original summary + link only** (no verbatim table copy) |
 | **COREQ** | Tong et al., *Int J Qual Health Care* 2007 (32 items) | Qualitative interviews & focus groups | https://doi.org/10.1093/intqhc/mzm042 | Copyright © The Author(s) / Oxford University Press; all rights reserved | **Original summary + link only** (no verbatim checklist copy) |
 | **TRIPOD+AI** | Collins et al., *BMJ* 2024 (27 items) | AI/ML & regression prediction models | https://doi.org/10.1136/bmj-2023-078378 | Open access CC BY (verify exact CC version on publisher page before verbatim reuse) | Original summary + link; attribute if referencing items |
@@ -34,6 +38,14 @@ This file tracks every public research-writing standard referenced by `overall-r
 | **NeurIPS Paper Checklist** | Main track submission checklist | Machine learning conference reproducibility, limitations, asset licenses | https://neurips.cc/ | **Verify terms** (license of checklist text itself not confirmed here) | **Original summary + link only** |
 | **MLA Handbook** | 9th edition | Literature, languages, cultural studies | https://style.mla.org | Proprietary copyrighted manual | **Original summary + link only** |
 | **Chicago Manual of Style** | 18th edition (Notes-Bibliography & Author-Date) | History, philosophy, arts, humanities | https://www.chicagomanualofstyle.org | Proprietary copyrighted manual | **Original summary + link only** |
+| **Pandoc User's Guide** | Official manual (`--citeproc`, `--csl`, `--reference-doc`) | Markdown → DOCX/PDF/LaTeX conversion workflow | https://pandoc.org/MANUAL.html | Documentation / open-source Pandoc tooling | Summarize CLI workflow + link |
+| **Zotero Style Repository** | CSL repository | Official CSL citation style downloads | https://www.zotero.org/styles | Individual CSL files carry their own licenses | Link only |
+
+## Optional Literature-Search Integrations
+
+| Service | Integration Type | Official URL / Endpoint | Auth / Terms Note |
+| :--- | :--- | :--- | :--- |
+| **Consensus** | Remote hosted MCP server (`https://mcp.consensus.app/mcp`) or REST API (`https://api.consensus.app/v1/search`) | https://docs.consensus.app/consensus-mcp / https://consensus.app/api-mcp | Optional; requires user's own Consensus account (OAuth for MCP or `$CONSENSUS_API_KEY` header for REST). Never commit API keys. Always verify cited claims/metrics against primary papers. |
 
 ## Ethics, Authorship & Contributor Roles
 

@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Deterministic draft auditor for research manuscripts (.md / .tex) and optional .bib.
+
+Checks:
+1. Unresolved placeholders ([INSERT ...], [VERIFY ...], [MISSING ...], TODO, TBD, FIXME, ??)
+2. Duplicate BibTeX keys (when --bib is provided)
+3. Missing citation keys (cited in draft, absent from .bib)
+4. Unused BibTeX entries (present in .bib, never cited in draft)
+
+Stdlib-only; works on Windows, macOS, and Linux.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+PLACEHOLDER_PATTERNS = [
+    ("bracket_marker", re.compile(r"\[(?:INSERT|VERIFY|MISSING)[^\]]*\]", re.IGNORECASE)),
+    ("todo_tbd", re.compile(r"\b(?:TODO|TBD|FIXME)\b")),
+    ("double_q", re.compile(r"\?\?")),
+]
+
+LATEX_CITE_RE = re.compile(
+    r"\\(?:no|auto|text|super|foot|paren|full)?cite[a-zA-Z*]*\s*(?:\[[^\]]*\]\s*)*\{([^}]+)\}"
+)
+PANDOC_BRACKET_RE = re.compile(r"\[([^\]\n]*@[^\]\n]+)\]")
+PANDOC_KEY_RE = re.compile(r"(?<![A-Za-z0-9._%+\-\\])@([A-Za-z][A-Za-z0-9_:\-]*)(?!\.[A-Za-z]{2,})")
+BIB_ENTRY_RE = re.compile(r"(?:^|[}\s])@([A-Za-z]+)\s*\{\s*([^,\s}]+)\s*,")
+NON_CITE_BIB_TYPES = {"comment", "preamble", "string"}
+
+FENCED_CODE_RE = re.compile(r"```.*?```", re.DOTALL)
+INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
+
+
+def strip_markdown_code(text: str) -> str:
+    """Replace fenced and inline code blocks with spaces, preserving line count."""
+    def blank(match: re.Match[str]) -> str:
+        return "".join("\n" if ch == "\n" else " " for ch in match.group(0))
+
+    return INLINE_CODE_RE.sub(blank, FENCED_CODE_RE.sub(blank, text))
+
+
+def find_placeholders(text: str) -> list[dict[str, object]]:
+    findings: list[dict[str, object]] = []
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        for kind, pattern in PLACEHOLDER_PATTERNS:
+            for match in pattern.finditer(line):
+                findings.append({"line": lineno, "kind": kind, "match": match.group(0)})
+    return findings
+
+
+def extract_bib_keys(bib_text: str) -> tuple[list[str], list[str]]:
+    keys: list[str] = []
+    for match in BIB_ENTRY_RE.finditer(bib_text):
+        entry_type = match.group(1).lower()
+        if entry_type in NON_CITE_BIB_TYPES:
+            continue
+        keys.append(match.group(2))
+    counts = Counter(keys)
+    duplicates = sorted(k for k, c in counts.items() if c > 1)
+    return sorted(set(keys)), duplicates
+
+
+def extract_draft_citations(draft_text: str, suffix: str) -> list[str]:
+    text = strip_markdown_code(draft_text) if suffix.lower() in {".md", ".markdown"} else draft_text
+    found: set[str] = set()
+
+    for match in LATEX_CITE_RE.finditer(text):
+        for raw_key in match.group(1).split(","):
+            key = raw_key.strip()
+            if key:
+                found.add(key)
+
+    if suffix.lower() in {".md", ".markdown"}:
+        for bracket in PANDOC_BRACKET_RE.finditer(text):
+            for key_match in PANDOC_KEY_RE.finditer(bracket.group(1)):
+                found.add(key_match.group(1))
+        # Narrative citations like "As @smith2024 showed" outside brackets/emails.
+        stripped_brackets = PANDOC_BRACKET_RE.sub(" ", text)
+        for key_match in PANDOC_KEY_RE.finditer(stripped_brackets):
+            found.add(key_match.group(1))
+
+    return sorted(found)
+
+
+def audit(draft_path: Path, bib_path: Path | None) -> dict[str, object]:
+    draft_text = draft_path.read_text(encoding="utf-8-sig")
+    placeholders = find_placeholders(draft_text)
+    cited_keys = extract_draft_citations(draft_text, draft_path.suffix)
+
+    report: dict[str, object] = {
+        "draft": str(draft_path),
+        "bib": str(bib_path) if bib_path else None,
+        "placeholder_count": len(placeholders),
+        "placeholders": placeholders,
+        "cited_key_count": len(cited_keys),
+        "cited_keys": cited_keys,
+        "missing_in_bib": [],
+        "unused_in_bib": [],
+        "duplicate_bib_keys": [],
+    }
+
+    if bib_path is not None:
+        bib_text = bib_path.read_text(encoding="utf-8-sig")
+        bib_keys, duplicates = extract_bib_keys(bib_text)
+        bib_set = set(bib_keys)
+        cited_set = set(cited_keys)
+        report["duplicate_bib_keys"] = duplicates
+        report["missing_in_bib"] = sorted(cited_set - bib_set)
+        report["unused_in_bib"] = sorted(bib_set - cited_set)
+        # Also catch [VERIFY] / TODO markers left inside the .bib file.
+        bib_placeholders = find_placeholders(bib_text)
+        report["bib_placeholder_count"] = len(bib_placeholders)
+        report["bib_placeholders"] = bib_placeholders
+
+    return report
+
+
+def print_text_report(report: dict[str, object]) -> None:
+    print(f"Draft: {report['draft']}")
+    if report["bib"]:
+        print(f"Bib:   {report['bib']}")
+    print(f"Placeholders in draft: {report['placeholder_count']}")
+    for item in report["placeholders"]:  # type: ignore[union-attr]
+        print(f"  L{item['line']} [{item['kind']}] {item['match']}")
+    print(f"Cited keys detected: {report['cited_key_count']}")
+    if report["bib"]:
+        print(f"Duplicate .bib keys: {report['duplicate_bib_keys']}")
+        print(f"Missing in .bib:     {report['missing_in_bib']}")
+        print(f"Unused in .bib:      {report['unused_in_bib']}")
+        print(f"Placeholders in bib: {report.get('bib_placeholder_count', 0)}")
+        for item in report.get("bib_placeholders", []):  # type: ignore[union-attr]
+            print(f"  bib L{item['line']} [{item['kind']}] {item['match']}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Audit a research draft for placeholders and BibTeX mismatches.")
+    parser.add_argument("draft", type=Path, help="Path to manuscript (.md or .tex)")
+    parser.add_argument("--bib", type=Path, default=None, help="Optional path to references.bib")
+    parser.add_argument("--json", action="store_true", help="Print JSON report")
+    parser.add_argument(
+        "--fail-on-unused",
+        action="store_true",
+        help="Treat unused .bib keys as a non-zero exit condition",
+    )
+    args = parser.parse_args()
+
+    if not args.draft.is_file():
+        print(f"Error: draft not found: {args.draft}", file=sys.stderr)
+        return 2
+    if args.bib is not None and not args.bib.is_file():
+        print(f"Error: .bib file not found: {args.bib}", file=sys.stderr)
+        return 2
+
+    report = audit(args.draft, args.bib)
+    if args.json:
+        print(json.dumps(report, indent=2))
+    else:
+        print_text_report(report)
+
+    has_issues = (
+        report["placeholder_count"] > 0  # type: ignore[operator]
+        or len(report["missing_in_bib"]) > 0  # type: ignore[arg-type]
+        or len(report["duplicate_bib_keys"]) > 0  # type: ignore[arg-type]
+        or report.get("bib_placeholder_count", 0) > 0  # type: ignore[operator]
+        or (args.fail_on_unused and len(report["unused_in_bib"]) > 0)  # type: ignore[arg-type]
+    )
+    return 1 if has_issues else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
