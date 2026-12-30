@@ -2,7 +2,7 @@
 
 An evidence-grounded, multi-discipline AI agent skill for planning, structuring, drafting, auditing, and formatting academic research papers—built to work across Antigravity, Claude Code, Codex, and Gemini.
 
-> **Status:** `v1.2` (custom user patterns in `references/user-patterns.md` remain a blank template awaiting personal source docs/papers).
+> **Status:** `v1.3` (1 source note logged in `references/user-patterns.md` and distilled into `references/research-workflow-and-presentations.md`; more personal source docs/papers can be added over time).
 > **Attribution Notice:** This repository combines original workflow, reporting-standard summaries, templates, and Python tooling with an optional English-only ML/CV/NLP writing pack (`references/ml-writing-pack/`) adapted under the **MIT License** from [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) (`Copyright (c) 2026 Master-cai`). Much of the writing methodology in that upstream pack originates from **Prof. Peng Sida's** open study notes ([pengsida/learning_research](https://github.com/pengsida/learning_research) | [Notion notes](https://pengsida.notion.site/c1a22465a0fa4b15a12985223916048e)). See [ATTRIBUTION.md](./skill/overall-research-skill/references/ml-writing-pack/ATTRIBUTION.md) for exact details and exclusions.
 
 ---
@@ -22,7 +22,7 @@ One portable skill package lives at `skill/overall-research-skill/`:
     ├── assets/                                 # Evidence matrix, outline, and submission checklists
     ├── evals/evals.json                        # Realistic test prompts (excluded from .skill packages)
     ├── references/
-    │   ├── *.md                                # 9 domain, format, ethics, sources & user-pattern modules
+    │   ├── *.md                                # 10 domain, workflow, format, ethics, sources & user-pattern modules
     │   ├── section-guides/                     # 7 original multi-discipline section & flow guides
     │   └── ml-writing-pack/                    # 36 English ML/CV/NLP guides/examples + LICENSE + ATTRIBUTION.md
     └── scripts/
@@ -32,7 +32,7 @@ One portable skill package lives at `skill/overall-research-skill/`:
 
 ## Typical Use Cases
 
-- Framing a research gap, study design, evidence matrix, and venue-aligned outline before writing
+- Framing a research gap, study design, evidence matrix, and venue-aligned outline before writing (plus idea screening, experiment/failure logging, baseline reproduction, and weekly PPT/demo prep)
 - Drafting or revising **Abstract, Introduction, Related Work, Method, Experiments/Results, Discussion, Limitations, and Conclusion** using progressive disclosure (load only the single guide needed)
 - Checking reporting-checklist completeness: **IMRaD**, **CONSORT 2025**, **STROBE**, **PRISMA 2020** (`PRISMA-ScR`, `PRISMA-P`), **SRQR**, **COREQ**, **ARRIVE 2.0**, **TRIPOD+AI**, **APA 7 JARS**, **IEEE**, **ACM (`acmart`)**, **NeurIPS checklist**, **MLA 9**, and **Chicago 18**
 - Running pre-submission adversarial review, claim-to-evidence audits, AI-disclosure checks (**ICMJE**, **COPE**, **IEEE**, **ACM**), and `CRediT` contributor roles

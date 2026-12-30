@@ -7,7 +7,7 @@ description: Comprehensive, evidence-grounded workflow for planning, structuring
 
 An evidence-grounded, modular workflow for planning, drafting, reviewing, and formatting research papers without fabricating data or citations.
 
-> **Build status:** `v1.2` — core workflow, 8 reference modules (plus `user-patterns.md` awaiting user sources), 7 original multi-discipline section guides (`references/section-guides/`), 36 MIT-attributed English ML/CV/NLP reference templates & micro-examples (`references/ml-writing-pack/`), independent 5-dimension reviewer prompt, 3 starter templates, 2 stdlib Python scripts, and `evals/evals.json`.
+> **Build status:** `v1.3` — core workflow, 10 reference modules (incl. `research-workflow-and-presentations.md` and `user-patterns.md`), 7 original multi-discipline section guides (`references/section-guides/`), 36 MIT-attributed English ML/CV/NLP reference templates & micro-examples (`references/ml-writing-pack/`), independent 5-dimension reviewer prompt, 3 starter templates, 2 stdlib Python scripts, and `evals/evals.json`.
 
 ## Core Principles (Why These Rules Exist)
 
@@ -25,6 +25,7 @@ An evidence-grounded, modular workflow for planning, drafting, reviewing, and fo
 Do not skip straight to writing a full manuscript in one pass. Confirm the required inputs at each gate so errors do not compound downstream.
 
 ### Gate 1: Scope and Target Selection
+*(If still choosing a topic, running experiments, reproducing baselines, or preparing a progress deck/demo, also consult [research-workflow-and-presentations.md](./references/research-workflow-and-presentations.md).)*
 Identify and confirm before outlining:
 - **Paper type / study design** (e.g., original empirical/IMRaD, RCT, observational, qualitative, mixed methods, systematic review/meta-analysis, CS/engineering systems or ML paper, theoretical/conceptual, humanities essay)
 - **Discipline and target venue** (journal, conference, thesis committee, or class rubric)
@@ -90,7 +91,8 @@ Load only the reference file matching the current task once it is marked `[ready
 | `references/paper-types-theory-humanities.md` | Theoretical/conceptual papers, MLA 9, Chicago 18 | `[ready]` |
 | `references/citation-and-formatting.md` | Citation styles, BibTeX/LaTeX `.tex`/`.bib`, Markdown, DOCX/Pandoc, optional Consensus MCP | `[ready]` |
 | `references/ethics-authorship-ai.md` | ICMJE authorship, CRediT (14 roles), COPE/IEEE/ACM/ICMJE AI disclosure matrix, ethics checklist | `[ready]` |
-| `references/user-patterns.md` | Patterns extracted strictly from user-supplied docs, videos, and papers | `[awaiting sources]` |
+| `references/research-workflow-and-presentations.md` | Idea screening, 10-stage workflow, experiment/failure log, reproduction, weekly PPT/demo guide, 9 researcher links | `[ready]` |
+| `references/user-patterns.md` | Patterns extracted strictly from user-supplied docs, videos, and papers | `[active — 1 note logged]` |
 | `references/section-guides/` | 7 original per-section writing & flow guides (load only 1 needed guide per edit target) | `[ready]` |
 | `references/ml-writing-pack/` | 36 English ML/CV/NLP section guides & micro-examples (MIT-attributed; see `ATTRIBUTION.md` & `LICENSE`) | `[ready]` |
 | `agents/reviewer.md` | Independent rubric-based peer-review, citation-audit & 5-dimension adversarial prompt | `[ready]` |
