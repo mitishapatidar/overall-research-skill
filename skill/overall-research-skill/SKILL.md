@@ -7,7 +7,7 @@ description: Comprehensive, evidence-grounded workflow for planning, structuring
 
 An evidence-grounded, modular workflow for planning, drafting, reviewing, and formatting research papers without fabricating data or citations.
 
-> **Build status:** `v1.1` — core workflow, 8 reference modules (plus `user-patterns.md` awaiting user sources), 7 original section-writing guides (`references/section-guides/`), independent 5-dimension reviewer prompt, 3 starter templates, 2 deterministic Python scripts, and `evals/evals.json`.
+> **Build status:** `v1.2` — core workflow, 8 reference modules (plus `user-patterns.md` awaiting user sources), 7 original multi-discipline section guides (`references/section-guides/`), 36 MIT-attributed English ML/CV/NLP reference templates & micro-examples (`references/ml-writing-pack/`), independent 5-dimension reviewer prompt, 3 starter templates, 2 stdlib Python scripts, and `evals/evals.json`.
 
 ## Core Principles (Why These Rules Exist)
 
@@ -54,6 +54,7 @@ Identify and confirm before outlining:
 ### Gate 4: Section-by-Section Drafting
 - **Load only the single section guide needed** for the active edit target (do not preload all files in `references/section-guides/` at once):
   - [abstract.md](./references/section-guides/abstract.md) | [introduction.md](./references/section-guides/introduction.md) | [related-work.md](./references/section-guides/related-work.md) | [method.md](./references/section-guides/method.md) | [experiments-results.md](./references/section-guides/experiments-results.md) | [conclusion-limitations.md](./references/section-guides/conclusion-limitations.md) | [paragraph-flow.md](./references/section-guides/paragraph-flow.md)
+  - For **ML/CV/NLP concrete templates & annotated micro-examples** (MIT-attributed English pack), optionally load **only** the single matching file via [ml-writing-pack/examples/index.md](./references/ml-writing-pack/examples/index.md) (or one guide inside `references/ml-writing-pack/`; see [ATTRIBUTION.md](./references/ml-writing-pack/ATTRIBUTION.md)).
 - Draft one major section at a time (or in logical pairs), matching the evidence matrix strictly.
 - Keep **Results** factual (observed numbers, variance/error bars, effect sizes, exact tests where available) and separate interpretation into **Discussion**.
 - Use placeholders (`[INSERT RESULT]`, `[VERIFY CITATION]`) instead of guessing missing values.
@@ -91,6 +92,7 @@ Load only the reference file matching the current task once it is marked `[ready
 | `references/ethics-authorship-ai.md` | ICMJE authorship, CRediT (14 roles), COPE/IEEE/ACM/ICMJE AI disclosure matrix, ethics checklist | `[ready]` |
 | `references/user-patterns.md` | Patterns extracted strictly from user-supplied docs, videos, and papers | `[awaiting sources]` |
 | `references/section-guides/` | 7 original per-section writing & flow guides (load only 1 needed guide per edit target) | `[ready]` |
+| `references/ml-writing-pack/` | 36 English ML/CV/NLP section guides & micro-examples (MIT-attributed; see `ATTRIBUTION.md` & `LICENSE`) | `[ready]` |
 | `agents/reviewer.md` | Independent rubric-based peer-review, citation-audit & 5-dimension adversarial prompt | `[ready]` |
 | `assets/` | `evidence-matrix-template.md`, `outline-template.md`, `submission-checklist-template.md` | `[ready]` |
 | `scripts/` | `validate_skill.py` (skill/link/LF check), `audit_draft.py` (placeholders + `.bib` cross-check) | `[ready]` |

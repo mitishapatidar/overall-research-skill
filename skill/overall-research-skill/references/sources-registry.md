@@ -55,6 +55,12 @@ This file tracks every public research-writing standard referenced by `overall-r
 | **COPE Position on Authorship & AI** | Official position statement | AI non-authorship, transparency, human accountability | https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools | **Verify terms** (license for verbatim reuse not confirmed here) | **Original summary + link only** |
 | **CRediT Taxonomy** | `ANSI/NISO Z39.104-2022` (14 contributor roles) | Standardized author contribution descriptions | https://credit.niso.org/ | CC BY 4.0 (per NISO standard documentation) | Summarize or list role names with attribution & CC BY 4.0 note |
 
+## Third-Party Skill Reference Packs Included
+
+| Pack | Source & Pinned Commit | Scope | License / Attribution | Repo Usage Rule |
+| :--- | :--- | :--- | :--- | :--- |
+| **`references/ml-writing-pack/`** | [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) (`77e7c2c1ba06f7d71844873147665437a03aac1b`), adapted from Prof. Peng Sida's open notes ([pengsida/learning_research](https://github.com/pengsida/learning_research)) | 36 English ML/CV/NLP section guides & micro-examples | MIT License (`Copyright (c) 2026 Master-cai`) — full text in [ml-writing-pack/LICENSE](./ml-writing-pack/LICENSE) and notes in [ml-writing-pack/ATTRIBUTION.md](./ml-writing-pack/ATTRIBUTION.md) | Keep `LICENSE` and `ATTRIBUTION.md` intact (`does-my-writing-flow-source.md` excluded due to unverified PDF source license) |
+
 ## User-Provided Sources (Pending)
 
 No user-provided documents, videos, or sample papers have been added yet.

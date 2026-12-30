@@ -2,8 +2,8 @@
 
 A portable, evidence-grounded AI agent skill for planning, structuring, drafting, reviewing, and formatting research papers across major academic disciplines and venues—without fabricating citations or results.
 
-> **Status:** `v1.1` (built from verified public standards + original multi-discipline section-writing guides; custom user patterns in `references/user-patterns.md` are still awaiting source docs/papers).
-> **License:** Not chosen yet. Until a `LICENSE` file is added, standard default copyright applies—do not redistribute or modify publicly without permission from the repository owner.
+> **Status:** `v1.2` (verified public standards + original multi-discipline section guides + MIT-attributed English ML/CV/NLP writing pack; custom user patterns in `references/user-patterns.md` are still awaiting source docs/papers).
+> **License:** No top-level repository `LICENSE` chosen yet for original files (default copyright applies until added). Third-party files inside `skill/overall-research-skill/references/ml-writing-pack/` remain under their original **MIT License** (`Copyright (c) 2026 Master-cai`).
 
 ## What It Covers
 
@@ -14,6 +14,7 @@ A portable, evidence-grounded AI agent skill for planning, structuring, drafting
 - **Theoretical, conceptual & humanities**: Formal theorem/proof structure, argument-driven essays, MLA 9, Chicago 18 (Notes-Bibliography)
 - **Ethics, authorship & AI disclosure**: ICMJE 4 criteria, CRediT (14 roles, `ANSI/NISO Z39.104-2022`), COPE / IEEE / ACM / ICMJE AI disclosure matrix, privacy guardrails
 - **Section-by-section writing & prose guides** (`references/section-guides/`, original multi-discipline): Abstract, Introduction (backward-first planning + 4 openers), Related Work, Method (component triad + reproducibility), Experiments/Results, Discussion/Limitations/Conclusion, and Paragraph Flow / Reverse Outlining
+- **ML/CV/NLP concrete templates & micro-examples** (`references/ml-writing-pack/`, 36 English MIT-attributed files from `Master-cai/Research-Paper-Writing-Skills`, adapted from Prof. Peng Sida's open notes)
 - **Formats & tooling**: Markdown, LaTeX (`.tex` + `.bib`), DOCX (Pandoc `--citeproc` + `--reference-doc`), plus stdlib Python scripts (`validate_skill.py`, `audit_draft.py`)
 
 ## Repository Structure
@@ -29,7 +30,8 @@ A portable, evidence-grounded AI agent skill for planning, structuring, drafting
     ├── assets/                                 # Evidence matrix, outline, and submission checklists
     ├── references/
     │   ├── *.md                                # Design-, venue-, ethics-, and format-specific guides
-    │   └── section-guides/                     # 7 original per-section drafting & flow guides
+    │   ├── section-guides/                     # 7 original per-section drafting & flow guides
+    │   └── ml-writing-pack/                    # 36 English ML/CV/NLP guides & examples (MIT + ATTRIBUTION.md)
     ├── scripts/                                # validate_skill.py and audit_draft.py (stdlib Python)
     └── evals/evals.json                        # Realistic test prompts (excluded from packaged .skill zip)
 ```
@@ -58,7 +60,8 @@ This skill works with user-provided PDFs/notes and open scholarly databases (arX
   ```
 - **REST API** (optional): `https://api.consensus.app/v1/search` using `CONSENSUS_API_KEY` from [consensus.app/api-mcp](https://consensus.app/api-mcp). Never commit API keys to Git.
 
-## Privacy & Copyright Rules
+## Privacy, Copyright & Third-Party Attribution
 
 - Keep private, unpublished, or copyrighted PDFs/videos/drafts inside `private/` or `raw-sources/` (already ignored by `.gitignore`).
 - Reference modules contain **original summaries and links** for copyrighted/restricted manuals (APA 7, MLA 9, Chicago 18, SRQR, COREQ, IEEE/ACM policies) rather than copying proprietary text.
+- `skill/overall-research-skill/references/ml-writing-pack/` contains English reference files adapted under the **MIT License** from [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) (`Copyright (c) 2026 Master-cai`), whose writing methodology is credited to Prof. Peng Sida's open notes ([pengsida/learning_research](https://github.com/pengsida/learning_research)). See [ATTRIBUTION.md](./skill/overall-research-skill/references/ml-writing-pack/ATTRIBUTION.md) and [LICENSE](./skill/overall-research-skill/references/ml-writing-pack/LICENSE) for exact details and exclusions.
