@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate skill frontmatter, links, and LF endings
+        run: python skill/overall-research-skill/scripts/validate_skill.py skill/overall-research-skill
+
+      - name: Run stdlib unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Check LF line endings across repository text files
+        shell: python {0}
+        run: |
+          import pathlib, sys
+          crlf = b"\r\n"
+          exts = {".md", ".py", ".json", ".yml", ".yaml"}
+          bad = []
+          for p in sorted(pathlib.Path(".").rglob("*")):
+              if not p.is_file() or ".git" in p.parts:
+                  continue
+              if p.suffix in exts or p.name in {".gitattributes", ".gitignore"}:
+                  if crlf in p.read_bytes():
+                      bad.append(str(p))
+          if bad:
+              print("CRLF detected in:", bad, file=sys.stderr)
+              sys.exit(1)
+          print("All text files use LF line endings.")

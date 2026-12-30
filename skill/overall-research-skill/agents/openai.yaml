@@ -1,0 +1,4 @@
+interface:
+  display_name: "Overall Research Skill"
+  short_description: "Evidence-grounded planning, drafting, review, and formatting for research papers"
+  default_prompt: "Use $overall-research-skill to plan, draft, audit, or format my research paper with verified citations and reporting-guideline checks."

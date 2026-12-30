@@ -7,7 +7,7 @@ description: Comprehensive, evidence-grounded workflow for planning, structuring
 
 An evidence-grounded, modular workflow for planning, drafting, reviewing, and formatting research papers without fabricating data or citations.
 
-> **Build status:** `v1.3` — core workflow, 10 reference modules (incl. `research-workflow-and-presentations.md` and `user-patterns.md`), 7 original multi-discipline section guides (`references/section-guides/`), 36 MIT-attributed English ML/CV/NLP reference templates & micro-examples (`references/ml-writing-pack/`), independent 5-dimension reviewer prompt, 3 starter templates, 2 stdlib Python scripts, and `evals/evals.json`.
+> **Build status:** `v1.4.0` — core workflow, 10 reference modules (incl. `research-workflow-and-presentations.md` and `user-patterns.md`), 7 original multi-discipline section guides (`references/section-guides/`), 36 MIT-attributed English ML/CV/NLP reference templates & micro-examples (`references/ml-writing-pack/`), independent 5-dimension reviewer prompt + Codex metadata, 3 starter templates, 2 stdlib Python scripts, unit tests, CI, and `evals/evals.json`.
 
 ## Core Principles (Why These Rules Exist)
 
@@ -96,6 +96,7 @@ Load only the reference file matching the current task once it is marked `[ready
 | `references/section-guides/` | 7 original per-section writing & flow guides (load only 1 needed guide per edit target) | `[ready]` |
 | `references/ml-writing-pack/` | 36 English ML/CV/NLP section guides & micro-examples (MIT-attributed; see `ATTRIBUTION.md` & `LICENSE`) | `[ready]` |
 | `agents/reviewer.md` | Independent rubric-based peer-review, citation-audit & 5-dimension adversarial prompt | `[ready]` |
+| `agents/openai.yaml` | Codex UI display metadata (`display_name`, `short_description`, `default_prompt`) | `[ready]` |
 | `assets/` | `evidence-matrix-template.md`, `outline-template.md`, `submission-checklist-template.md` | `[ready]` |
 | `scripts/` | `validate_skill.py` (skill/link/LF check), `audit_draft.py` (placeholders + `.bib` cross-check) | `[ready]` |
 | `evals/` | Test prompts and assertions for verifying this skill (excluded from `.skill` package) | `[ready]` |

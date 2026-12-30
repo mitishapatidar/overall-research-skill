@@ -1,123 +1,134 @@
-# Overall Research Paper Skill (`overall-research-skill`)
+# overall-research-skill
 
-An evidence-grounded, multi-discipline AI agent skill for planning, structuring, drafting, auditing, and formatting academic research papers—built to work across Antigravity, Claude Code, Codex, and Gemini.
+[![CI](https://github.com/mitishapatidar/overall-research-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/mitishapatidar/overall-research-skill/actions/workflows/ci.yml)
 
-> **Status:** `v1.3` (1 source note logged in `references/user-patterns.md` and distilled into `references/research-workflow-and-presentations.md`; more personal source docs/papers can be added over time).
-> **Attribution Notice:** This repository combines original workflow, reporting-standard summaries, templates, and Python tooling with an optional English-only ML/CV/NLP writing pack (`references/ml-writing-pack/`) adapted under the **MIT License** from [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) (`Copyright (c) 2026 Master-cai`). Much of the writing methodology in that upstream pack originates from **Prof. Peng Sida's** open study notes ([pengsida/learning_research](https://github.com/pengsida/learning_research) | [Notion notes](https://pengsida.notion.site/c1a22465a0fa4b15a12985223916048e)). See [ATTRIBUTION.md](./skill/overall-research-skill/references/ml-writing-pack/ATTRIBUTION.md) for exact details and exclusions.
+Evidence-grounded, portable AI agent skill for planning, structuring, drafting, auditing, and formatting academic research papers across disciplines—compatible with **Antigravity**, **Claude Code**, **Codex**, and **Gemini**.
 
 ---
 
-## Repository Overview
+## Why This Skill Exists
 
-One portable skill package lives at `skill/overall-research-skill/`:
+General-purpose prompts frequently fabricate citations, invent statistics, skip reporting checklists, or overclaim findings. `overall-research-skill` replaces one-shot drafting with a **gated, progressive-disclosure workflow**, explicit `[INSERT ...]` / `[VERIFY ...]` placeholders, design-specific checklists, an independent 5-dimension reviewer prompt, and deterministic Python verification scripts.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    G1["Gate 1: Scope & Target"] --> G2["Gate 2: RQ & Reporting Standard"]
+    G2 --> G3["Gate 3: Evidence Matrix & Outline"]
+    G3 --> G4["Gate 4: Section Drafting"]
+    G4 --> G5["Gate 5: Audit & Peer Review"]
+    G5 --> G6["Gate 6: Format & Handoff"]
+
+    subgraph LoadOnDemand["Progressive Disclosure (Load Only What Is Needed)"]
+        R1["references/*.md (10 modules)"]
+        R2["section-guides/ (7 original)"]
+        R3["ml-writing-pack/ (36 MIT English)"]
+        A1["agents/reviewer.md + assets/"]
+        S1["scripts/validate_skill.py + audit_draft.py"]
+    end
+
+    G2 -.-> R1
+    G4 -.-> R2
+    G4 -.-> R3
+    G5 -.-> A1
+    G5 -.-> S1
+```
+
+---
+
+## Supported Paper Types & Standards
+
+| Category | Standards / Guides Covered | Reference Module |
+| :--- | :--- | :--- |
+| **Empirical / IMRaD** | ICMJE IMRaD, CONSORT 2025 (30 items), STROBE (22), ARRIVE 2.0 (21), APA 7 `JARS-Quant` | [`paper-types-imrad-empirical.md`](./skill/overall-research-skill/references/paper-types-imrad-empirical.md) |
+| **Reviews & Surveys** | PRISMA 2020 (27 items + 4-stage flow), PRISMA-ScR, PRISMA-P, PROSPERO, RoB 2 / ROBINS-I, narrative surveys | [`paper-types-reviews.md`](./skill/overall-research-skill/references/paper-types-reviews.md) |
+| **Qualitative & Mixed** | SRQR (21), COREQ (32), APA 7 `JARS-Qual` & `JARS-Mixed` | [`paper-types-qual-mixed.md`](./skill/overall-research-skill/references/paper-types-qual-mixed.md) |
+| **CS, Engineering & ML** | IEEE (`IEEEtran`), ACM (`acmart`, CCS, `ACM-Reference-Format`), NeurIPS checklist, `TRIPOD+AI` (27) | [`paper-types-cs-engineering.md`](./skill/overall-research-skill/references/paper-types-cs-engineering.md) |
+| **Theory & Humanities** | Formal theorem/proof rigor, conceptual essays, MLA 9, Chicago 18 (Notes-Bibliography) | [`paper-types-theory-humanities.md`](./skill/overall-research-skill/references/paper-types-theory-humanities.md) |
+| **Ethics, Authorship & AI** | ICMJE 4 criteria, `CRediT` (14 roles), COPE / IEEE / ACM / ICMJE AI disclosure matrix | [`ethics-authorship-ai.md`](./skill/overall-research-skill/references/ethics-authorship-ai.md) |
+| **Citations & Outputs** | Markdown, LaTeX (`.tex` + `.bib`), DOCX (`pandoc --citeproc --reference-doc`), optional Consensus MCP/API | [`citation-and-formatting.md`](./skill/overall-research-skill/references/citation-and-formatting.md) |
+| **Full Research Lifecycle** | 3-stage readiness, 10-stage workflow, idea screening, experiment/failure log, weekly PPT/demo guide | [`research-workflow-and-presentations.md`](./skill/overall-research-skill/references/research-workflow-and-presentations.md) |
+| **Section Prose & Flow** | 7 original multi-discipline guides (`abstract`, `introduction`, `related-work`, `method`, `experiments-results`, `conclusion-limitations`, `paragraph-flow`) | [`references/section-guides/`](./skill/overall-research-skill/references/section-guides/) |
+| **ML/CV/NLP Examples** | 36 English guides & micro-examples (MIT-attributed pack; loaded one file at a time) | [`ml-writing-pack/examples/index.md`](./skill/overall-research-skill/references/ml-writing-pack/examples/index.md) |
+
+*(Restricted/copyrighted external standards such as APA 7, MLA 9, Chicago 18, SRQR, COREQ, and publisher policies are summarized in original wording with official links—see [`sources-registry.md`](./skill/overall-research-skill/references/sources-registry.md).)*
+
+---
+
+## Quick Start
+
+Run commands from the repository root.
+
+| Agent / Tool | Install Path / Setup |
+| :--- | :--- |
+| **Antigravity (workspace)** | Clone and open—`.agents/skills.json` auto-discovers `skill/overall-research-skill/` |
+| **Antigravity (global)** | `mkdir -p "$HOME/.gemini/config/skills" && cp -R skill/overall-research-skill "$HOME/.gemini/config/skills/"` |
+| **Claude Code (global)** | `mkdir -p "$HOME/.claude/skills" && cp -R skill/overall-research-skill "$HOME/.claude/skills/"` |
+| **Claude Code (project)** | `mkdir -p .claude/skills && cp -R skill/overall-research-skill .claude/skills/` |
+| **Codex** | `mkdir -p "$CODEX_HOME/skills" && cp -R skill/overall-research-skill "$CODEX_HOME/skills/"` |
+| **Gemini** | `mkdir -p "$HOME/.gemini/skills" && cp -R skill/overall-research-skill "$HOME/.gemini/skills/"` |
+
+**Example prompt:**
+```text
+Use overall-research-skill to outline a PRISMA 2020 systematic review, build an evidence matrix template, and audit paper.md against references.bib.
+```
+
+---
+
+## Verification & Tooling
+
+All scripts use the Python standard library (zero required third-party packages; PyYAML is used automatically if installed).
+
+```bash
+# Validate SKILL.md frontmatter, LF line endings, and relative links
+python skill/overall-research-skill/scripts/validate_skill.py skill/overall-research-skill
+
+# Audit a manuscript (.md or .tex) for unresolved placeholders and .bib mismatches
+python skill/overall-research-skill/scripts/audit_draft.py paper.md --bib references.bib
+
+# Run the automated unit test suite (also run in CI on Ubuntu + Windows)
+python -m unittest discover -s tests -v
+```
+
+---
+
+## Repository Layout
 
 ```text
 .
-├── .agents/skills.json                         # Auto-discovery config for Antigravity workspaces
-├── .gitattributes                              # Enforces LF line endings across OSes
-├── .gitignore                                  # Excludes secrets, raw-sources/, private/, build outputs
+├── .agents/skills.json                  # Antigravity workspace discovery manifest
+├── .github/workflows/ci.yml             # Cross-platform CI (validator, unit tests, LF check)
+├── .gitattributes                       # Enforces LF line endings across OSes
+├── .gitignore                           # Excludes secrets, private/, raw-sources/, build outputs
+├── CHANGELOG.md                         # Release history (current: v1.4.0)
+├── CONTRIBUTING.md                      # Source, copyright, privacy, and check guidelines
+├── tests/                               # Stdlib unittest suite for scripts
 └── skill/overall-research-skill/
-    ├── SKILL.md                                # Core principles, 6 gated stages, Output Contract, router
-    ├── agents/reviewer.md                      # Independent audit & 5-dimension adversarial review role
-    ├── assets/                                 # Evidence matrix, outline, and submission checklists
-    ├── evals/evals.json                        # Realistic test prompts (excluded from .skill packages)
-    ├── references/
-    │   ├── *.md                                # 10 domain, workflow, format, ethics, sources & user-pattern modules
-    │   ├── section-guides/                     # 7 original multi-discipline section & flow guides
-    │   └── ml-writing-pack/                    # 36 English ML/CV/NLP guides/examples + LICENSE + ATTRIBUTION.md
-    └── scripts/
-        ├── validate_skill.py                   # Checks frontmatter rules, LF endings, and relative links
-        └── audit_draft.py                      # Checks placeholders ([INSERT]/[VERIFY]/TODO) & .bib mismatches
+    ├── SKILL.md                         # Core principles, 6 gates, Output Contract, router
+    ├── agents/
+    │   ├── openai.yaml                  # Codex display metadata
+    │   └── reviewer.md                  # Independent audit & 5-dimension adversarial prompt
+    ├── assets/                          # Evidence matrix, outline, and submission checklists
+    ├── evals/evals.json                 # Evaluation prompts (excluded from .skill packages)
+    ├── references/                      # 10 modules + section-guides/ + ml-writing-pack/
+    └── scripts/                         # validate_skill.py, audit_draft.py
 ```
-
-## Typical Use Cases
-
-- Framing a research gap, study design, evidence matrix, and venue-aligned outline before writing (plus idea screening, experiment/failure logging, baseline reproduction, and weekly PPT/demo prep)
-- Drafting or revising **Abstract, Introduction, Related Work, Method, Experiments/Results, Discussion, Limitations, and Conclusion** using progressive disclosure (load only the single guide needed)
-- Checking reporting-checklist completeness: **IMRaD**, **CONSORT 2025**, **STROBE**, **PRISMA 2020** (`PRISMA-ScR`, `PRISMA-P`), **SRQR**, **COREQ**, **ARRIVE 2.0**, **TRIPOD+AI**, **APA 7 JARS**, **IEEE**, **ACM (`acmart`)**, **NeurIPS checklist**, **MLA 9**, and **Chicago 18**
-- Running pre-submission adversarial review, claim-to-evidence audits, AI-disclosure checks (**ICMJE**, **COPE**, **IEEE**, **ACM**), and `CRediT` contributor roles
-- Auditing drafts and `.bib` files programmatically for leftover placeholders, missing citations, unused entries, and duplicate keys
-- Formatting deliverables in **Markdown**, **LaTeX (`.tex` + `.bib`)**, or **DOCX** (Pandoc `--citeproc` + `--reference-doc`)
 
 ---
 
-## Installation
-
-Run commands from the repository root (`overall-research-skill`).
-
-### 1) Antigravity
-
-- **Workspace (automatic):** Clone this repository and open it—`.agents/skills.json` already registers `skill/overall-research-skill/`.
-- **Global (all projects):**
-  ```bash
-  mkdir -p "$HOME/.gemini/config/skills"
-  cp -R skill/overall-research-skill "$HOME/.gemini/config/skills/"
-  ```
-
-### 2) Claude Code
-
-- **Global:**
-  ```bash
-  mkdir -p "$HOME/.claude/skills"
-  cp -R skill/overall-research-skill "$HOME/.claude/skills/"
-  ```
-- **Project-level:**
-  ```bash
-  mkdir -p .claude/skills
-  cp -R skill/overall-research-skill .claude/skills/
-  ```
-Prompt example: `Use the overall-research-skill skill to outline my systematic review using PRISMA 2020 and audit my citations.`
-
-### 3) Codex
-
-```bash
-mkdir -p "$CODEX_HOME/skills"
-cp -R skill/overall-research-skill "$CODEX_HOME/skills/"
-```
-Prompt example: `Use $overall-research-skill to tighten my Introduction and run a claim-evidence check.`
-
-### 4) Gemini
-
-```bash
-mkdir -p "$HOME/.gemini/skills"
-cp -R skill/overall-research-skill "$HOME/.gemini/skills/"
-```
-Prompt example: `Follow overall-research-skill to revise my Methods section and verify reporting checklist gaps.`
-
----
-
-## Verification & Utility Scripts (Stdlib Python)
-
-Validate the skill package (frontmatter, LF endings, relative links):
-
-```bash
-python skill/overall-research-skill/scripts/validate_skill.py skill/overall-research-skill
-```
-
-Audit a manuscript draft and bibliography before submission:
-
-```bash
-python skill/overall-research-skill/scripts/audit_draft.py paper.md --bib references.bib
-```
-
-## Optional Real-Literature Sources
+## Optional Literature Sources
 
 This skill works with user-supplied PDFs/notes and open scholarly databases (arXiv, PubMed / Europe PMC, Crossref). For semantic peer-reviewed search, [Consensus](https://consensus.app/) offers a remote MCP server (`https://mcp.consensus.app/mcp`, OAuth) and REST API (`https://api.consensus.app/v1/search`)—both require your own account and are strictly optional. Never commit API keys to Git.
 
-## Privacy & Safety
+## Privacy & Third-Party Attribution
 
-- Keep private, unpublished, or copyrighted PDFs, videos, and drafts inside `private/` or `raw-sources/` (already ignored by `.gitignore`).
-- Do not paste confidential peer-review manuscripts, private patient/PII data, or secrets into unapproved AI tools or public pull requests.
-- Copyrighted/restricted external standards (APA 7, MLA 9, Chicago 18, SRQR, COREQ, IEEE/ACM policies) are summarized in original wording with links to official primary sources—never redistributed verbatim.
-
----
-
-## Credits
-
-- **Official standards & registries cited:** EQUATOR Network, CONSORT 2025, STROBE, PRISMA 2020, ARRIVE 2.0, `TRIPOD+AI`, ICMJE, COPE, NISO `CRediT`, APA Style JARS, IEEE Author Center, ACM, NeurIPS, MLA, Chicago, and Pandoc (full URLs and license status in [sources-registry.md](./skill/overall-research-skill/references/sources-registry.md)).
-- **Third-party writing pack (`references/ml-writing-pack/`):** Adapted from [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) (`MIT License`, `Copyright (c) 2026 Master-cai`), grounded in Prof. Peng Sida's open notes ([pengsida/learning_research](https://github.com/pengsida/learning_research)).
+- Keep private, unpublished, or copyrighted PDFs, videos, and drafts inside `private/` or `raw-sources/` (gitignored). Do not paste confidential peer-review manuscripts, PII/patient data, or secrets into unapproved tools.
+- `skill/overall-research-skill/references/ml-writing-pack/` contains 36 English reference files adapted under the **MIT License** from [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) (`Copyright (c) 2026 Master-cai`), with upstream methodology credited to Prof. Peng Sida's open notes ([pengsida/learning_research](https://github.com/pengsida/learning_research) | [Notion notes](https://pengsida.notion.site/c1a22465a0fa4b15a12985223916048e)). See [`ATTRIBUTION.md`](./skill/overall-research-skill/references/ml-writing-pack/ATTRIBUTION.md) for exact edits and exclusions.
 
 ## License
 
-- **Top-level repository (original files):** No `LICENSE` file has been selected yet—standard default copyright applies until one is added.
-- **`skill/overall-research-skill/references/ml-writing-pack/`:** Remains under its original **MIT License**; see [LICENSE](./skill/overall-research-skill/references/ml-writing-pack/LICENSE) and [ATTRIBUTION.md](./skill/overall-research-skill/references/ml-writing-pack/ATTRIBUTION.md).
+- **Original files in this repository:** No top-level `LICENSE` has been selected yet; standard default copyright applies until one is added.
+- **`skill/overall-research-skill/references/ml-writing-pack/`:** Remains under its original **MIT License** ([`LICENSE`](./skill/overall-research-skill/references/ml-writing-pack/LICENSE)).
+
+See [`CHANGELOG.md`](./CHANGELOG.md) for version history and [`CONTRIBUTING.md`](./CONTRIBUTING.md) before opening a pull request.

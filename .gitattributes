@@ -3,6 +3,8 @@
 *.md text eol=lf
 *.json text eol=lf
 *.py text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
 
 # Prevent line-ending corruption on binary assets
 *.pdf binary
