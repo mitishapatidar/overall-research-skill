@@ -86,3 +86,15 @@ Links verified via web search on `2026-12-30`. Content summaries are intentional
 | **Zhilin Yang** | Official homepage: https://kimiyoung.github.io/ \| Community-hosted PDF mirror: https://pengsida.net/files/Zhilin_Yang_How_to_do_research.pdf |
 | **Xiangyang Shen** | Community-hosted note mirror: https://pengsida.net/files/Xiangyang_Shen_How_to_do_research.png *(not an official personal homepage)* |
 | **Xintao Wang** | Official homepage: https://xinntao.github.io/ \| GitHub: https://github.com/xinntao *(no standalone research-advice URL verified)* |
+
+## 7. Researcher Readiness Progression (3 Stages, Discipline-General)
+
+Use this quick check when advising a beginner on what kind of project to take on first (adapted from user-provided *How to Get Started with Research* notes):
+
+| Stage | Primary Focus | Recommended First Output |
+| :--- | :--- | :--- |
+| **Stage 1: Foundations** | Broad conceptual grasp + small hands-on implementations, clean GitHub exercises, reading documentation & debugging independently | Reproducible coursework/mini-implementations (not an original research paper yet) |
+| **Stage 2: Specialisation & Participation** | Pick one direction with a mentor, read domain papers deeply, learn lab/compute/tracking tools, **reproduce published baselines**, join research discussions | Baseline reproduction report, structured literature survey, or bounded task on an existing project |
+| **Stage 3: Independent Research** | Frame an original gap/RQ, design & run controlled experiments, handle ambiguity and failed runs, write/revise & present | Complete evidence-grounded manuscript (publication is a possible outcome of rigorous work, not the sole metric) |
+
+*Key guardrail: do not jump straight to Stage 3 claims before validating core fundamentals and baseline reproduction—unlike coursework, real research has no fixed syllabus, guaranteed results, or predictable timeline.*
