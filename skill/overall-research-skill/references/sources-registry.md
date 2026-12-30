@@ -1,0 +1,53 @@
+# Official Sources & License Registry
+
+Last checked: `2026-12-30`.
+
+This file tracks every public research-writing standard referenced by `overall-research-skill`, its official location, edition/identifier, and **redistribution/license status** for keeping a public GitHub repository legally safe.
+
+## Repo Redistribution Rule
+
+- **Never copy-paste full copyrighted manuals, books, or publisher checklists into this repository.**
+- Default policy for all entries below—unless explicitly marked CC BY with full attribution—is **original concise summaries, original checklists, and links to the official primary source**.
+- Items marked `Verify terms` have not had their verbatim-redistribution license confirmed yet; treat them as **summary + link only**.
+- Raw private, unpublished, or copyrighted PDFs/videos supplied by users must stay outside Git (e.g., in `private/` or `raw-sources/`, excluded by `.gitignore`).
+
+## Reporting Guidelines (By Study Design)
+
+| Standard | Edition / Key Citation | Scope | Official URL / DOI | License / Redistribution Status | Repo Usage Rule |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **EQUATOR Network** | Library / index portal | Hub for health-research reporting guidelines | https://www.equator-network.org/ | Hub; individual guidelines carry separate licenses | Link only; check each guideline individually |
+| **CONSORT 2025** | Hopewell et al., *BMJ* 2025;389:e081123 (30-item checklist) | Randomized controlled trials (RCTs) | https://www.consort-spirit.org/ / https://doi.org/10.1136/bmj-2024-081123 | CC BY 4.0 (open access *BMJ* statement) | Summarize or cite/adapt with full attribution & CC BY 4.0 notice |
+| **STROBE** | 2007 statement (*PLoS Medicine* co-publication; 22 items) | Observational studies (cohort, case-control, cross-sectional) | https://www.strobe-statement.org | CC BY (*PLoS Medicine* open access; authors hold copyright) | Summarize or cite/adapt with attribution |
+| **PRISMA 2020** | Page et al., *BMJ* 2021 (27-item checklist + flow diagram) | Systematic reviews and meta-analyses | https://www.prisma-statement.org / https://doi.org/10.1136/bmj.n71 | CC BY 4.0 (*BMJ* statement) | Summarize or cite/adapt with full attribution & CC BY 4.0 notice |
+| **SRQR** | O'Brien et al., *Academic Medicine* 2014 (21 items) | Qualitative research (broad) | https://doi.org/10.1097/ACM.0000000000000388 | Copyright © AAMC / Lippincott Williams & Wilkins (restricted) | **Original summary + link only** (no verbatim table copy) |
+| **COREQ** | Tong et al., *Int J Qual Health Care* 2007 (32 items) | Qualitative interviews & focus groups | https://doi.org/10.1093/intqhc/mzm042 | Copyright © The Author(s) / Oxford University Press; all rights reserved | **Original summary + link only** (no verbatim checklist copy) |
+| **TRIPOD+AI** | Collins et al., *BMJ* 2024 (27 items) | AI/ML & regression prediction models | https://doi.org/10.1136/bmj-2023-078378 | Open access CC BY (verify exact CC version on publisher page before verbatim reuse) | Original summary + link; attribute if referencing items |
+| **ARRIVE 2.0** | Percie du Sert et al., *PLoS Biology* 2020;18(7):e3000410 (21 items: Essential 10 + Recommended 11) | Animal / *in vivo* research | https://www.arriveguidelines.org / https://doi.org/10.1371/journal.pbio.3000410 | CC BY (*PLoS Biology* open access) | Summarize or cite/adapt with attribution |
+
+## Discipline, Venue & Style Standards
+
+| Standard | Edition / Identifier | Scope | Official URL | License / Redistribution Status | Repo Usage Rule |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **APA 7 & JARS** | 7th edition (`JARS-Quant`, `JARS-Qual`, `JARS-Mixed`, `JARS-REC`) | Social/behavioral sciences, general academic style | https://apastyle.apa.org/jars | Copyright-protected APA manual & site materials; permission required to reprint/adapt copyrighted tables in publications | **Original summary + link only** |
+| **IEEE Author Center / PSPB AI Policy** | PSPB Operations Manual §8.2.1.B.10 | Engineering / CS journals, transactions, conferences | https://www.ieee.org/author-center/index.html | Proprietary publisher policy (verify terms before verbatim reuse) | **Original summary + link only** |
+| **ACM `acmart` & Authorship Policy** | `acmart` class (`sigconf`, `manuscript`); Authorship & Rights policies | Computing / HCI / CS conferences & journals | https://www.acm.org/publications/policies/policy-on-authorship / https://www.acm.org/publications/policies/publication-rights-policy | `acmart.cls` on CTAN: LPPL 1.3+; policy pages: **Verify terms** | **Original summary + link only** for policies; link to official CTAN/ACM templates rather than vendoring them |
+| **NeurIPS Paper Checklist** | Main track submission checklist | Machine learning conference reproducibility, limitations, asset licenses | https://neurips.cc/ | **Verify terms** (license of checklist text itself not confirmed here) | **Original summary + link only** |
+| **MLA Handbook** | 9th edition | Literature, languages, cultural studies | https://style.mla.org | Proprietary copyrighted manual | **Original summary + link only** |
+| **Chicago Manual of Style** | 18th edition (Notes-Bibliography & Author-Date) | History, philosophy, arts, humanities | https://www.chicagomanualofstyle.org | Proprietary copyrighted manual | **Original summary + link only** |
+
+## Ethics, Authorship & Contributor Roles
+
+| Standard | Edition / Identifier | Scope | Official URL | License / Redistribution Status | Repo Usage Rule |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **ICMJE Recommendations** | Ongoing updates (check site for latest revision date) | Authorship (4 criteria), IMRaD, conflicts, AI disclosure | https://www.icmje.org/recommendations/ | Allows full reproduction for educational, non-profit purposes (per ICMJE notice); verify latest wording before any full copy | **Original summary + link** (safest for a repo whose license is not yet chosen) |
+| **COPE Position on Authorship & AI** | Official position statement | AI non-authorship, transparency, human accountability | https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools | **Verify terms** (license for verbatim reuse not confirmed here) | **Original summary + link only** |
+| **CRediT Taxonomy** | `ANSI/NISO Z39.104-2022` (14 contributor roles) | Standardized author contribution descriptions | https://credit.niso.org/ | CC BY 4.0 (per NISO standard documentation) | Summarize or list role names with attribution & CC BY 4.0 note |
+
+## User-Provided Sources (Pending)
+
+No user-provided documents, videos, or sample papers have been added yet.
+
+When analyzing user-supplied materials later:
+1. Keep raw private or copyrighted files inside `raw-sources/` or `private/` (gitignored).
+2. Log non-sensitive source metadata (short label, type, year/date, what general pattern was extracted—never private text or unpublished data) in this section once reviewed.
+3. Write distilled, generalizable patterns into `references/user-patterns.md` when created.

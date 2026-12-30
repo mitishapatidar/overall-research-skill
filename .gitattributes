@@ -1,0 +1,13 @@
+# Enforce LF line endings across OSes (required for SKILL.md frontmatter checks)
+* text=auto eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+
+# Prevent line-ending corruption on binary assets
+*.pdf binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.zip binary
+*.skill binary

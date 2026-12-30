@@ -1,0 +1,89 @@
+---
+name: overall-research-skill
+description: Comprehensive, evidence-grounded workflow for planning, structuring, drafting, reviewing, and formatting academic research papers across empirical (IMRaD), randomized trial, observational, qualitative, mixed-methods, systematic review/meta-analysis (PRISMA), CS/engineering conference (IEEE/ACM/ML), theoretical, and humanities papers, with Markdown, LaTeX (.tex/.bib), and DOCX workflows. Use this skill whenever the user wants to write, outline, structure, revise, peer-review, audit citations for, or format a research paper, manuscript, literature review, survey, thesis chapter, or scholarly submission, even if they only mention an abstract, methodology, or venue like IEEE, ACM, APA, MLA, or Chicago.
+---
+
+# Overall Research Paper Skill
+
+An evidence-grounded, modular workflow for planning, drafting, reviewing, and formatting research papers without fabricating data or citations.
+
+> **Build status:** Incremental v0.4 (`SKILL.md` + 3 reference modules: `sources-registry.md`, `ethics-authorship-ai.md`, `paper-types-imrad-empirical.md`). Remaining modules are added step-by-step and marked `[planned]` until verified.
+
+## Core Principles (Why These Rules Exist)
+
+1. **Zero fabrication:** Never invent citations, DOIs, authors, publication years, quotes, sample sizes, datasets, experimental results, p-values, confidence intervals, or figures. LLMs confidently produce plausible but false references and metrics, which causes desk rejection, retraction, or academic misconduct. Whenever source data is missing, insert an explicit placeholder (`[INSERT RESULT]`, `[INSERT DATA]`, or `[VERIFY CITATION]`).
+2. **Evidence before prose:** Every factual claim, statistic, prior-work comparison, and conclusion must trace to a user-provided document, dataset, experiment log, or verified scholarly source (DOI/URL checked directly). Keep unsupported claims out of the draft or explicitly flag them as open questions.
+3. **Design-driven standards:** Choose the reporting standard based on the **study design**, not by convenience or aesthetic preference, because journals and reviewers grade completeness against design-specific checklists (per the [EQUATOR Network](https://www.equator-network.org/)).
+4. **Honest limitations and reproducibility:** Match claims in the title, abstract, and introduction to the actual evidence scope. Document assumptions, constraints, negative results, code/data availability, and missing items transparently (with brief justification where applicable).
+5. **AI accountability and disclosure:** Under [ICMJE](https://www.icmje.org/recommendations/), [COPE](https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools), and [ACM](https://www.acm.org/publications/policies/policy-on-authorship) policies, AI tools **cannot** be listed as authors or co-authors; human authors remain fully responsible for accuracy, originality, plagiarism checks, and citations. Always check the target venue's latest AI disclosure policy before submission (rules differ across IEEE, ACM, ICMJE, and individual journals).
+6. **Privacy, confidentiality, and data safety:** Do not paste confidential peer-review manuscripts, unpublished third-party submissions, private patient or personally identifiable information (PII), API keys/secrets, or unauthorized copyrighted full texts into AI tools or public repositories. Anonymize or redact sensitive details before analysis, and keep local private/copyrighted source files out of Git (e.g., inside `private/` or `raw-sources/`).
+
+*(For verified URLs, editions, and redistribution terms of every cited standard, read [sources-registry.md](./references/sources-registry.md). For authorship criteria, CRediT roles, the publisher AI disclosure matrix, and ethics checks, read [ethics-authorship-ai.md](./references/ethics-authorship-ai.md).)*
+
+## End-to-End Workflow (Gated Stages)
+
+Do not skip straight to writing a full manuscript in one pass. Confirm the required inputs at each gate so errors do not compound downstream.
+
+### Gate 1: Scope and Target Selection
+Identify and confirm before outlining:
+- **Paper type / study design** (e.g., original empirical/IMRaD, RCT, observational, qualitative, mixed methods, systematic review/meta-analysis, CS/engineering systems or ML paper, theoretical/conceptual, humanities essay)
+- **Discipline and target venue** (journal, conference, thesis committee, or class rubric)
+- **Output format** (Markdown, LaTeX `.tex` + `.bib`, or DOCX/Word)
+- **Citation style** (e.g., IEEE numbered, ACM, APA 7, MLA 9, Chicago 18 Notes-Bibliography, NLM/Vancouver)
+- **Available inputs** (PDFs, notes, datasets, code, experimental logs, drafts, rubrics)
+
+### Gate 2: Contribution, Research Question, and Standard Selection
+- State the research problem, explicit gap supported by cited literature, research question(s) or hypothesis, and concrete contributions (1–4 falsifiable or verifiable statements).
+- Select the matching reporting guideline(s) and check current official instructions:
+  - Randomized controlled trials → **CONSORT 2025** (30-item checklist)
+  - Observational studies (cohort, case-control, cross-sectional) → **STROBE** (22-item checklist)
+  - Systematic reviews & meta-analyses → **PRISMA 2020** (27-item checklist + flow diagram)
+  - Qualitative research → **SRQR** (21 items) or **COREQ** (32 items, interviews/focus groups)
+  - AI/ML prediction models → **TRIPOD+AI** (27 items)
+  - Animal studies → **ARRIVE 2.0**
+  - Social/behavioral sciences → **APA 7 JARS** (`JARS-Quant`, `JARS-Qual`, `JARS-Mixed`, `JARS-REC`)
+  - CS / ML / engineering venues → **IEEE**, **ACM (`acmart`)**, or venue-specific checklists (e.g., **NeurIPS** paper checklist)
+  - Humanities → **MLA 9** or **Chicago 18** (Notes-Bibliography)
+
+*(Load the matching file from `references/` when marked `[ready]`; e.g., [paper-types-imrad-empirical.md](./references/paper-types-imrad-empirical.md) for IMRaD, CONSORT 2025, STROBE, ARRIVE 2.0, and APA 7 `JARS-Quant`. For `[planned]` modules, verify items directly from the official source URL rather than relying on memory.)*
+
+### Gate 3: Evidence Matrix and Structured Outline
+- Build a claim-to-evidence table before drafting: `Section | Claim / Finding | Source (file/DOI/URL/table) | Verification Status`.
+- Outline every required section for the chosen paper type and venue, including word/page limits, planned tables/figures, and required front/back matter (abstract, keywords/index terms, ethics/IRB, funding, CRediT roles, data/code availability, AI disclosure, references).
+
+### Gate 4: Section-by-Section Drafting
+- Draft one major section at a time (or in logical pairs), matching the evidence matrix strictly.
+- Keep **Results** factual (observed numbers, variance/error bars, effect sizes, exact tests where available) and separate interpretation into **Discussion**.
+- Use placeholders (`[INSERT RESULT]`, `[VERIFY CITATION]`) instead of guessing missing values.
+- Flag scope mismatches whenever draft claims exceed the underlying evidence.
+
+### Gate 5: Verification, Citation Audit, and Review
+Before calling a draft complete, check:
+1. **Citation integrity:** Every in-text citation maps to a reference entry and vice versa; metadata (authors, year, title, venue, DOI/URL) is verified from a primary source or marked `[VERIFY]`.
+2. **Claim-to-evidence check:** No number, causal verb, or generalization goes beyond the evidence matrix.
+3. **Checklist coverage:** Walk the selected reporting guideline item-by-item and mark `Covered`, `Missing`, `N/A`, or `Needs User Input`.
+4. **Submission compliance:** Confirm target venue rules for template, page limit, anonymization (if double-blind), ethics/IRB, authorship/CRediT (`ANSI/NISO Z39.104-2022`), and AI disclosure.
+
+### Gate 6: Target Formatting and Handoff
+- Format into the requested output (Markdown, LaTeX `.tex` + `.bib`, or DOCX/Word) following the target venue's template rules without overriding locked venue margins/fonts (e.g., ACM `acmart`/TAPS or IEEE templates).
+- Deliver a short handoff list of all remaining `[INSERT ...]`, `[VERIFY ...]`, and venue-specific manual checks for the human author to resolve before submission.
+
+## Modular File Map (Progressive Disclosure)
+
+Load only the reference file matching the current task once it is marked `[ready]`.
+
+| Path | Purpose | Status |
+| :--- | :--- | :--- |
+| `references/sources-registry.md` | Verified official guideline URLs, editions, license/redistribution status, and user-provided sources | `[ready]` |
+| `references/paper-types-imrad-empirical.md` | Original empirical, CONSORT 2025, STROBE, ARRIVE 2.0, APA 7 JARS-Quant | `[ready]` |
+| `references/paper-types-reviews.md` | Systematic reviews, meta-analyses, surveys, PRISMA 2020 | `[planned]` |
+| `references/paper-types-qual-mixed.md` | Qualitative (SRQR, COREQ) and mixed-methods (JARS-Mixed) | `[planned]` |
+| `references/paper-types-cs-engineering.md` | IEEE, ACM (`acmart`), TRIPOD+AI, NeurIPS reproducibility/limitations | `[planned]` |
+| `references/paper-types-theory-humanities.md` | Theoretical/conceptual papers, MLA 9, Chicago 18 | `[planned]` |
+| `references/citation-and-formatting.md` | Citation styles, BibTeX/LaTeX `.tex`/`.bib`, Markdown, DOCX workflow | `[planned]` |
+| `references/ethics-authorship-ai.md` | ICMJE authorship, CRediT (14 roles), COPE/IEEE/ACM/ICMJE AI disclosure matrix, ethics checklist | `[ready]` |
+| `references/user-patterns.md` | Patterns extracted strictly from user-supplied docs, videos, and papers | `[planned]` |
+| `agents/reviewer.md` | Independent rubric-based peer-review & citation-audit prompt | `[planned]` |
+| `assets/` | Starter templates (outline, evidence matrix, LaTeX/Markdown/DOCX checklists) | `[planned]` |
+| `scripts/` | Deterministic validators (citation cross-check, placeholder scan, skill validation) | `[planned]` |
+| `evals/` | Test prompts and assertions for verifying this skill (excluded from `.skill` package) | `[planned]` |
