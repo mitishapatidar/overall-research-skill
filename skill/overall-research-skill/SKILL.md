@@ -7,7 +7,7 @@ description: Comprehensive, evidence-grounded workflow for planning, structuring
 
 An evidence-grounded, modular workflow for planning, drafting, reviewing, and formatting research papers without fabricating data or citations.
 
-> **Build status:** `v1.0-draft` — core workflow, 8 reference modules (plus `user-patterns.md` awaiting user sources), independent reviewer prompt, 3 starter templates, and 2 deterministic Python scripts are `[ready]`. Evaluation prompts are in `evals/evals.json`.
+> **Build status:** `v1.1` — core workflow, 8 reference modules (plus `user-patterns.md` awaiting user sources), 7 original section-writing guides (`references/section-guides/`), independent 5-dimension reviewer prompt, 3 starter templates, 2 deterministic Python scripts, and `evals/evals.json`.
 
 ## Core Principles (Why These Rules Exist)
 
@@ -52,10 +52,17 @@ Identify and confirm before outlining:
 - Outline every required section using [outline-template.md](./assets/outline-template.md), including word/page limits, planned tables/figures, and required front/back matter (abstract, keywords/index terms, ethics/IRB, funding, CRediT roles, data/code availability, AI disclosure, references).
 
 ### Gate 4: Section-by-Section Drafting
+- **Load only the single section guide needed** for the active edit target (do not preload all files in `references/section-guides/` at once):
+  - [abstract.md](./references/section-guides/abstract.md) | [introduction.md](./references/section-guides/introduction.md) | [related-work.md](./references/section-guides/related-work.md) | [method.md](./references/section-guides/method.md) | [experiments-results.md](./references/section-guides/experiments-results.md) | [conclusion-limitations.md](./references/section-guides/conclusion-limitations.md) | [paragraph-flow.md](./references/section-guides/paragraph-flow.md)
 - Draft one major section at a time (or in logical pairs), matching the evidence matrix strictly.
 - Keep **Results** factual (observed numbers, variance/error bars, effect sizes, exact tests where available) and separate interpretation into **Discussion**.
 - Use placeholders (`[INSERT RESULT]`, `[VERIFY CITATION]`) instead of guessing missing values.
 - Flag scope mismatches whenever draft claims exceed the underlying evidence.
+- **Drafting / revision output contract** (keep concise—do not pad with filler prose):
+  1. Compact section outline (3–7 bullets).
+  2. Draft or revised paragraphs (optionally labeled by role when revising: `context`, `gap`, `method`, `evidence`, `limit`, `takeaway`).
+  3. Brief self-review note (flow, frozen terminology, unsupported claims, missing inputs).
+  4. Claim-to-evidence map for headline claims: `Claim | Evidence | Status (supported / needs evidence)`.
 
 ### Gate 5: Verification, Citation Audit, and Review
 Before calling a draft complete, run [audit_draft.py](./scripts/audit_draft.py) (when Python is available), perform an independent review using [reviewer.md](./agents/reviewer.md), and finish [submission-checklist-template.md](./assets/submission-checklist-template.md):
@@ -83,7 +90,8 @@ Load only the reference file matching the current task once it is marked `[ready
 | `references/citation-and-formatting.md` | Citation styles, BibTeX/LaTeX `.tex`/`.bib`, Markdown, DOCX/Pandoc, optional Consensus MCP | `[ready]` |
 | `references/ethics-authorship-ai.md` | ICMJE authorship, CRediT (14 roles), COPE/IEEE/ACM/ICMJE AI disclosure matrix, ethics checklist | `[ready]` |
 | `references/user-patterns.md` | Patterns extracted strictly from user-supplied docs, videos, and papers | `[awaiting sources]` |
-| `agents/reviewer.md` | Independent rubric-based peer-review & citation-audit prompt | `[ready]` |
+| `references/section-guides/` | 7 original per-section writing & flow guides (load only 1 needed guide per edit target) | `[ready]` |
+| `agents/reviewer.md` | Independent rubric-based peer-review, citation-audit & 5-dimension adversarial prompt | `[ready]` |
 | `assets/` | `evidence-matrix-template.md`, `outline-template.md`, `submission-checklist-template.md` | `[ready]` |
 | `scripts/` | `validate_skill.py` (skill/link/LF check), `audit_draft.py` (placeholders + `.bib` cross-check) | `[ready]` |
 | `evals/` | Test prompts and assertions for verifying this skill (excluded from `.skill` package) | `[ready]` |

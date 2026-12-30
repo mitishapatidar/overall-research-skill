@@ -33,7 +33,18 @@ Evaluate a draft research paper **independently** from the author/drafter person
    - If double-blind, scan for identity leaks (author names, affiliations, grant IDs, self-referential repo URLs, "our previous paper").
 5. **Structure, Formatting & Prose Pass (`MINOR`)**
    - Check citation style consistency (no mixing IEEE/APA/MLA/Chicago).
+   - Check paragraph flow (one idea per paragraph, topic sentence up front, frozen terminology, zero ambiguous pronouns) — see [paragraph-flow.md](../references/section-guides/paragraph-flow.md).
    - Flag redundant repetition between prose and tables, undefined acronyms/symbols, weak transitions, and vague filler prose (e.g., "plays a crucial role", "extensive experiments show" without citing numbers).
+
+## Five-Dimension Adversarial Rejection-Risk Check
+
+Ask and answer these five reviewer questions against the draft before closing (adapt to study design—do not force ML ablations onto a humanities essay or archival checks onto an RCT):
+
+1. **Contribution & Significance**: Is the gap genuine and non-trivial, and does the stated contribution clearly differ from the closest prior work?
+2. **Clarity & Narrative Flow**: Can a reader outside the exact sub-niche trace the core claim from Title → Abstract → topic sentences → Conclusion without hidden assumptions?
+3. **Evidence Strength & Grounding**: Does every headline claim hold up against concrete, verified data, textual excerpts, studies, or proofs—with uncertainty/variance or counterexamples addressed?
+4. **Evaluation / Coverage Completeness**: Are the obvious baselines, ablations, confound checks, search sources, deviant cases, or strongest counterarguments actually examined?
+5. **Method / Argument Soundness**: Are assumptions, edge cases, threats to validity, and failure modes explicitly justified—without unacknowledged shortcuts or leakage?
 
 ## Required Output Format
 
@@ -59,6 +70,13 @@ Evaluate a draft research paper **independently** from the author/drafter person
 - Unused `.bib` entries: [list]
 - Remaining placeholders (`[INSERT ...]`, `[VERIFY ...]`): [list]
 
-## 4. Open Questions for the Human Author
+## 4. Five-Dimension Adversarial Self-Review
+- **Contribution & significance:** [assessment + risk]
+- **Clarity & narrative flow:** [assessment + risk]
+- **Evidence strength & grounding:** [assessment + risk]
+- **Evaluation / coverage completeness:** [assessment + risk]
+- **Method / argument soundness:** [assessment + risk]
+
+## 5. Open Questions for the Human Author
 - [Concrete items only the author can verify or supply]
 ```

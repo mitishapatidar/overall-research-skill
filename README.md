@@ -2,7 +2,7 @@
 
 A portable, evidence-grounded AI agent skill for planning, structuring, drafting, reviewing, and formatting research papers across major academic disciplines and venues—without fabricating citations or results.
 
-> **Status:** `v1.0-draft` (built from verified public standards; custom user patterns in `references/user-patterns.md` are still awaiting source docs/papers).
+> **Status:** `v1.1` (built from verified public standards + original multi-discipline section-writing guides; custom user patterns in `references/user-patterns.md` are still awaiting source docs/papers).
 > **License:** Not chosen yet. Until a `LICENSE` file is added, standard default copyright applies—do not redistribute or modify publicly without permission from the repository owner.
 
 ## What It Covers
@@ -13,6 +13,7 @@ A portable, evidence-grounded AI agent skill for planning, structuring, drafting
 - **CS, engineering & ML**: IEEE (`IEEEtran`), ACM (`acmart` + CCS + `ACM-Reference-Format`), NeurIPS reproducibility checklist, `TRIPOD+AI` (27 items)
 - **Theoretical, conceptual & humanities**: Formal theorem/proof structure, argument-driven essays, MLA 9, Chicago 18 (Notes-Bibliography)
 - **Ethics, authorship & AI disclosure**: ICMJE 4 criteria, CRediT (14 roles, `ANSI/NISO Z39.104-2022`), COPE / IEEE / ACM / ICMJE AI disclosure matrix, privacy guardrails
+- **Section-by-section writing & prose guides** (`references/section-guides/`, original multi-discipline): Abstract, Introduction (backward-first planning + 4 openers), Related Work, Method (component triad + reproducibility), Experiments/Results, Discussion/Limitations/Conclusion, and Paragraph Flow / Reverse Outlining
 - **Formats & tooling**: Markdown, LaTeX (`.tex` + `.bib`), DOCX (Pandoc `--citeproc` + `--reference-doc`), plus stdlib Python scripts (`validate_skill.py`, `audit_draft.py`)
 
 ## Repository Structure
@@ -26,7 +27,9 @@ A portable, evidence-grounded AI agent skill for planning, structuring, drafting
     ├── SKILL.md                                # Main workflow + routing (portable across AI agents)
     ├── agents/reviewer.md                      # Independent peer-review & citation-audit role
     ├── assets/                                 # Evidence matrix, outline, and submission checklists
-    ├── references/                             # Design-, venue-, ethics-, and format-specific guides
+    ├── references/
+    │   ├── *.md                                # Design-, venue-, ethics-, and format-specific guides
+    │   └── section-guides/                     # 7 original per-section drafting & flow guides
     ├── scripts/                                # validate_skill.py and audit_draft.py (stdlib Python)
     └── evals/evals.json                        # Realistic test prompts (excluded from packaged .skill zip)
 ```
