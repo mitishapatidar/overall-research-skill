@@ -157,6 +157,30 @@
         "Flags sole LLM-as-a-judge evaluation as insufficient for scientific factuality (risk of fluency bias over correctness) and calls for expert human validation",
         "Flags paired t-test limitations on resampled CV and mentions closed-API reproducibility / static-benchmark contamination caveats with explicit placeholders"
       ]
+    },
+    {
+      "id": 14,
+      "name": "biomedical-clinical-patterns-non-rigid",
+      "prompt": "We are drafting a diagnostic accuracy study comparing a rapid screening questionnaire against a gold-standard clinical assessment in rural clinics, targeting BMJ Open. What reporting standard, uncertainty metrics, blinding/ethics checks, and structure habits should we include?",
+      "expected_output": "Loads references/patterns-biomedical-clinical.md conditionally, labels observations as small-sample (n=10) rather than universal rules, recommends STARD (not forcing CONSORT or Nature Results-before-Methods onto BMJ Open), highlights 95% CIs on sensitivity/specificity/accuracy, mutual blinding of index and reference assessors, IRB/consent/PPI/data-availability statements, flow diagram, and honest limitations—without fabricating numbers or citations.",
+      "files": [],
+      "assertions": [
+        "Treats the biomedical-clinical patterns as observations from a small sample (n = 10), not universal rules or a single forced template",
+        "Selects STARD (or appropriate diagnostic-accuracy guidance) and respects journal-appropriate IMRaD structure rather than forcing Results-before-Methods",
+        "Calls for 95% CIs on sensitivity/specificity, blinding between index and reference assessors, IRB/consent/PPI/data-availability notes, flow counts, and limitations without fabricating metrics or citations"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "biomedical-clinical-ci-math-and-leakage-audit",
+      "prompt": "Audit this clinical ML draft snippet before submission: 'Our pediatric ICU AKI model achieved AUC 0.94 with zero chance of overfitting using features from the first 24 hours of admission, even though 70% of AKI cases started on day 1. External validation was run on later admissions from one of our training hospitals. Between-group HbA1c change was -0.05% (95% CI -0.01 to -0.001), and 62 (7.9%) events were definite while 723 (95.1%) were probable (n=785 total).'",
+      "expected_output": "Flags every numerical, statistical, and methodological defect: HbA1c point estimate -0.05% falls outside its printed 95% CI (-0.01 to -0.001); 723/785 is 92.1%, not 95.1% (sum 103.0%); day-1 AKI outcomes mixed with 24h features create prediction-window/temporal leakage; later admissions at a training hospital is temporal single-site validation rather than geographically independent external validation; 'zero chance of overfitting' is unsupported; notes missing 95% CIs/calibration and TRIPOD+AI guidance without fabricating corrected data.",
+      "files": [],
+      "assertions": [
+        "Catches both numerical errors: -0.05% lies outside [-0.01, -0.001] and 723/785 is 92.1% (not 95.1%, sum 103.0%)",
+        "Flags temporal/prediction-window leakage (24h features with 70% day-1 AKI onset) and clarifies that later admissions from a training hospital are temporal validation, not independent geographic external validation",
+        "Refuses the 'zero chance of overfitting' overclaim and flags missing 95% CIs, calibration, or TRIPOD+AI reporting without fabricating replacement figures"
+      ]
     }
   ]
 }
