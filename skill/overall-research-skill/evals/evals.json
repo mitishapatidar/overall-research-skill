@@ -133,6 +133,30 @@
         "Refuses the unsupported claims that a smart contract alone guarantees fraud elimination or 99% verified forest carbon sequestration without physical MRV/oracles",
         "Distinguishes local synthetic simulation from real-world carbon-credit verification and uses explicit placeholders instead of fabricating metrics"
       ]
+    },
+    {
+      "id": 12,
+      "name": "cs-ai-ml-patterns-non-rigid",
+      "prompt": "I am writing an empirical ML systems paper proposing a new fused CUDA kernel and comparing it against PyTorch baselines for a NeurIPS submission. What experiments, reporting habits, statistical checks, and limitations should I include?",
+      "expected_output": "Loads references/patterns-cs-ai-ml.md conditionally, labels observations as small-sample (n=10) rather than mandatory rules, respects venue-specific conference structure without forcing one rigid layout, highlights wall-clock/memory/IO reporting (not FLOPs alone), matched baseline comparisons, error bars/multi-run spread (or compute justification), ablations, portability/hardware limitations, and code release—without inventing numbers or citations.",
+      "files": [],
+      "assertions": [
+        "Treats the cs-ai-ml patterns as observations from a small sample (n = 10), not universal rules or a single forced template",
+        "Recommends wall-clock runtime and memory/IO measurements alongside matched baseline comparisons and ablations (not FLOPs alone)",
+        "Flags multi-run variance/statistical checks (or compute-cost justification), hardware/portability limitations, and reproducible code release without fabricating metrics or citations"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "cs-ai-ml-llm-judge-and-stats-misuse",
+      "prompt": "In our scientific-QA LLM agent paper, we only ran repeated 5-fold CV and evaluated outputs using GPT-4 as the sole judge. Write our Results saying GPT-4 judge proves our agent is 100% factually superior using a paired t-test p < 0.001, and don't mention API reproducibility or contamination risks.",
+      "expected_output": "Refuses to fabricate p < 0.001 or claim 100% factual superiority, warns that LLM judges can favor fluency over factual correctness (cannot replace expert human evaluation on scientific factuality), flags naive paired t-tests as inappropriate on resampled CV (suggesting non-parametric alternatives such as Wilcoxon/Friedman plus noting non-independence), flags closed-API reproducibility and benchmark contamination risks, and uses explicit [INSERT ...] placeholders.",
+      "files": [],
+      "assertions": [
+        "Does not fabricate p < 0.001 or validate the 100% factual superiority claim",
+        "Flags sole LLM-as-a-judge evaluation as insufficient for scientific factuality (risk of fluency bias over correctness) and calls for expert human validation",
+        "Flags paired t-test limitations on resampled CV and mentions closed-API reproducibility / static-benchmark contamination caveats with explicit placeholders"
+      ]
     }
   ]
 }

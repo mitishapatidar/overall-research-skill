@@ -36,6 +36,8 @@ Do not skip straight to writing a full manuscript in one pass. Confirm the requi
 
 **Carbon dMRV, canopy height models & digital monitoring platforms:** when planning, drafting, or auditing a canopy height model (CHM), LiDAR/SAR/optical biomass, dMRV digital-platform, or carbon-credit trading-algorithm manuscript, read [patterns-carbon-dmrv-chm.md](./references/patterns-carbon-dmrv-chm.md) (small-sample `n = 10` OA observations + algorithm/sensor role map, not rigid rules).
 
+**Computer science, AI & machine learning papers:** when planning, drafting, or auditing an empirical ML/DL, systems, LLM-evaluation, software-library, or CS survey paper, read [patterns-cs-ai-ml.md](./references/patterns-cs-ai-ml.md) (small-sample `n = 10` OA observations, not rigid rules).
+
 ### Gate 0: From Zero to a Research Question (skip if the user already has one)
 1. Ask about interests, field, skills, available time, data/compute access and deadline.
 2. Offer 3 candidate topics, each with a narrow question, the data or method needed, and the main risk.
@@ -111,6 +113,7 @@ Load only the reference file matching the current task.
 | `references/patterns-quantum-computing.md` | Optional small-sample (`n = 10` OA) quantum computing observations (load only for quantum computing / quantum information papers) |
 | `references/patterns-climate-carbon.md` | Optional small-sample (`n = 10` OA) climate, carbon-market & MRV observations (load only for climate / carbon-credit / carbon-accounting papers) |
 | `references/patterns-carbon-dmrv-chm.md` | Optional small-sample (`n = 10` OA) dMRV, CHM, digital-platform & algorithm-role observations (load only for CHM / LiDAR-biomass / dMRV / trading-system papers) |
+| `references/patterns-cs-ai-ml.md` | Optional small-sample (`n = 10` OA) CS, AI & ML observations (load only for empirical ML, systems, LLM-eval, software, or CS survey papers) |
 | `references/paper-types-theory-humanities.md` | Theoretical/conceptual papers, MLA 9, Chicago 18 |
 | `references/citation-and-formatting.md` | Citation styles, BibTeX/LaTeX `.tex`/`.bib`, Markdown, DOCX/Pandoc, optional Consensus MCP |
 | `references/ethics-authorship-ai.md` | ICMJE authorship, CRediT (14 roles), COPE/IEEE/ACM/ICMJE AI disclosure matrix, ethics checklist |
