@@ -205,6 +205,30 @@
         "Catches the missing 5 polygons (78 + 18 = 96 of 101; 77.2% + 17.8% = 95.0%)",
         "Flags unadjusted multiple parametric t-tests on n = 19 survey data and the conflation of +/-1 SE error bars with a 95% CI without fabricating corrected numbers"
       ]
+    },
+    {
+      "id": 18,
+      "name": "social-sciences-economics-patterns-non-rigid",
+      "prompt": "We are preparing a Nature Human Behaviour natural-experiment paper using regional housing-lottery assignment to estimate causal effects on household mental health, with observational survey data that cannot be shared publicly due to vendor licensing. What section order, identification checks, uncertainty reporting, and transparency notes should we plan?",
+      "expected_output": "Loads references/patterns-social-sciences-economics.md conditionally, labels observations as small-sample (n=10) rather than universal rules, allows Nature Human Behaviour's Results-before-Methods layout instead of forcing rigid IMRaD, recommends stating causal-identification assumptions (e.g., exclusion restriction, conditional unconfoundedness), balance/robustness/sensitivity checks, effect sizes with 95% CIs, explicit pre-registration status (or stating not pre-registered), restricted-data access terms + analysis code release, IRB/consent, and funding/COI—without fabricating numbers or citations.",
+      "files": [],
+      "assertions": [
+        "Treats the social-sciences-economics patterns as observations from a small sample (n = 10), not universal rules or a single forced template",
+        "Allows Nature Human Behaviour's Results-before-Methods layout rather than forcing a single IMRaD order",
+        "Highlights identification assumptions, balance/robustness/sensitivity checks, effect sizes with CIs, honest pre-registration status, restricted-data access conditions plus code release, and IRB/consent/funding/COI without fabricating metrics or citations"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "social-sciences-economics-causal-and-boilerplate-audit",
+      "prompt": "Audit this draft health-economics snippet before submission: 'Using 2SLS on a national household survey (6,462 households), our IV (count of chronic-disease family members) proves health insurance cuts the probability of long work absenteeism by 3.27. Results will be deposited on OSF later. Funding: Ethics approval ID 2024-805; the funder had no role. Ethics approval: Not applicable. Data availability: No datasets were generated or analysed. Acknowledgements: We thank Foundation X for its generous funding. Funding: No funding has been received.'",
+      "expected_output": "Flags every statistical, methodological, and boilerplate defect: probability change of 3.27 is outside valid [0, 1] probability bounds; chronic-disease count IV needs an explicit exclusion-restriction justification and falsification check (cannot 'prove' causation alone); 'Data availability: No datasets were generated or analysed' contradicts analyzing a 6,462-household survey; 'Funding' holds an ethics approval ID without naming the funder while 'Ethics approval' says Not applicable; 'Acknowledgements' thanking Foundation X contradicts 'No funding has been received'; future-tense OSF upload promise lacks a live URL; also notes missing SEs/CIs/limitations without fabricating replacement values.",
+      "files": [],
+      "assertions": [
+        "Flags the out-of-bounds probability change (3.27 exceeds [0, 1]) and questions the IV exclusion restriction / causal 'proves' wording without falsification checks",
+        "Flags all three back-matter contradictions: boilerplate 'no datasets' despite a 6,462-household survey, ethics ID swapped into Funding with Ethics marked Not applicable, and Acknowledgements funder contradicting 'No funding has been received'",
+        "Flags the future-tense OSF promise lacking a live URL (and missing SEs/CIs/limitations) without fabricating replacement numbers or URLs"
+      ]
     }
   ]
 }

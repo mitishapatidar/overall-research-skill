@@ -42,6 +42,8 @@ Do not skip straight to writing a full manuscript in one pass. Confirm the requi
 
 **Life sciences, genomics, ecology & environmental-science papers:** when planning, drafting, or auditing a wet-lab/CRISPR, evolutionary review, genomics benchmark, microbiome/ecology, conservation/eDNA, genome-assembly data descriptor, or bio-standards manuscript, read [patterns-life-sciences-bio.md](./references/patterns-life-sciences-bio.md) (small-sample `n = 10` OA observations, not rigid rules).
 
+**Social sciences, economics, education & policy papers:** when planning, drafting, or auditing a field RCT, natural experiment, DiD/IV/2SLS econometric study, observational equity analysis, mixed-methods program evaluation, or policy/education review, read [patterns-social-sciences-economics.md](./references/patterns-social-sciences-economics.md) (small-sample `n = 10` OA observations, not rigid rules).
+
 ### Gate 0: From Zero to a Research Question (skip if the user already has one)
 1. Ask about interests, field, skills, available time, data/compute access and deadline.
 2. Offer 3 candidate topics, each with a narrow question, the data or method needed, and the main risk.
@@ -120,6 +122,7 @@ Load only the reference file matching the current task.
 | `references/patterns-cs-ai-ml.md` | Optional small-sample (`n = 10` OA) CS, AI & ML observations (load only for empirical ML, systems, LLM-eval, software, or CS survey papers) |
 | `references/patterns-biomedical-clinical.md` | Optional small-sample (`n = 10` OA) biomedical & clinical observations (load only for RCT, observational, diagnostic, clinical-ML, protocol, or clinical SR papers) |
 | `references/patterns-life-sciences-bio.md` | Optional small-sample (`n = 10` OA) life-sciences, genomics & ecology observations (load only for wet-lab, bio-benchmark, ecology, conservation, or genome data papers) |
+| `references/patterns-social-sciences-economics.md` | Optional small-sample (`n = 10` OA) social-sciences, economics, education & policy observations (load only for RCT/quasi-exp/DiD/IV, observational, mixed-methods eval, or review papers) |
 | `references/paper-types-theory-humanities.md` | Theoretical/conceptual papers, MLA 9, Chicago 18 |
 | `references/citation-and-formatting.md` | Citation styles, BibTeX/LaTeX `.tex`/`.bib`, Markdown, DOCX/Pandoc, optional Consensus MCP |
 | `references/ethics-authorship-ai.md` | ICMJE authorship, CRediT (14 roles), COPE/IEEE/ACM/ICMJE AI disclosure matrix, ethics checklist |
