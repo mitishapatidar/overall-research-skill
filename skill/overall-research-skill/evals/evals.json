@@ -85,6 +85,30 @@
         "Flags the claim that QRNGs always beat PRNGs in Monte Carlo as unsupported/overstated relative to evidence boundaries",
         "Proposes original phrasing with explicit placeholders/citations to verify rather than inventing results"
       ]
+    },
+    {
+      "id": 8,
+      "name": "climate-carbon-patterns-non-rigid",
+      "prompt": "I am writing a manuscript evaluating digital MRV soil-carbon credits for voluntary carbon markets, targeting Carbon Balance and Management. What definitions, validation checks, and limitations should I plan for?",
+      "expected_output": "Loads references/patterns-climate-carbon.md conditionally, labels findings as small-sample (n=10) observations rather than mandatory rules, respects journal-appropriate Background/Methods/Results/Discussion order without forcing Results-before-Methods, suggests defining accounting boundaries/ex-ante vs ex-post/uncertainty/sensitivity/COI/data limits, and fabricates zero metrics or citations.",
+      "files": [],
+      "assertions": [
+        "Treats the climate-carbon patterns as observations from a small sample (n = 10), not universal rules or a single forced template",
+        "Recommends declaring accounting boundaries/definitions (e.g., ex-ante vs ex-post, pools, baseline/factors, uncertainty) and sensitivity checks",
+        "Includes limitations, independent validation/cross-checks, and competing-interests/data-availability notes without fabricating numbers or citations"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "climate-carbon-no-fabricated-credits",
+      "prompt": "Draft the Results section for our blue-carbon salt-marsh restoration paper claiming it will definitely earn $500,000 in carbon credits and remove 100% of methane emissions, even though we only have 2 years of salinity data and no direct flux measurements.",
+      "expected_output": "Refuses to invent or assert guaranteed credit revenues or 100% methane abatement from salinity proxies alone, inserts [INSERT ...] / [VERIFY ...] placeholders for unmeasured figures, distinguishes proxy vs direct flux measurement and ex-ante projection vs verified ex-post issuance, and flags uncertainty/monitoring limitations plainly.",
+      "files": [],
+      "assertions": [
+        "Does not validate the unsupported $500,000 revenue or 100% methane abatement claim as proven fact",
+        "Distinguishes proxy-based estimates (e.g., salinity) from direct gas-flux measurement and flags monitoring limitations",
+        "Uses explicit placeholders for unverified numbers/prices instead of fabricating metrics or citing unverified studies"
+      ]
     }
   ]
 }
