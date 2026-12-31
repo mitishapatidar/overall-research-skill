@@ -21,11 +21,11 @@ flowchart LR
     G5 --> G6["Gate 6: Format & Handoff"]
 
     subgraph LoadOnDemand["Progressive Disclosure (Load Only What Is Needed)"]
-        R1["references/*.md (12 modules)"]
+        R1["references/*.md (13 modules)"]
         R2["section-guides/ (7 original)"]
         R3["ml-writing-pack/ (36 MIT English)"]
         A1["agents/reviewer.md + assets/"]
-        S1["scripts/ (validate, audit, free search)"]
+        S1["scripts/ (validate, audit, verify, style, free search)"]
     end
 
     G2 -.-> R1
@@ -51,6 +51,7 @@ flowchart LR
 | **Open-Access Best Practices** | CC BY *PLOS Comput Biol* guides: paper structuring (`C–C–C`), literature reviews, reproducibility, figures | [`open-access-best-practices.md`](./skill/overall-research-skill/references/open-access-best-practices.md) |
 | **Publishing Guide** | When/where/how to publish, preprints vs. conferences vs. journals, predatory-venue checks (`Think. Check. Submit.` / `Attend.`), `DOAJ`, `Open Policy Finder`, `ORCID`/`Zenodo`/`OSF`, rebuttal | [`publishing-guide.md`](./skill/overall-research-skill/references/publishing-guide.md) |
 | **Full Research Lifecycle** | 3-stage readiness, 10-stage workflow, idea screening, experiment/failure log, weekly PPT/demo guide | [`research-workflow-and-presentations.md`](./skill/overall-research-skill/references/research-workflow-and-presentations.md) |
+| **Natural Writing & Style** | Clear, specific prose in the author's voice (not an AI-detector bypass); `style_check.py` flags stock phrasing and >40-word sentences | [`natural-writing.md`](./skill/overall-research-skill/references/natural-writing.md) |
 | **Section Prose & Flow** | 7 original multi-discipline guides (`abstract`, `introduction`, `related-work`, `method`, `experiments-results`, `conclusion-limitations`, `paragraph-flow`) | [`references/section-guides/`](./skill/overall-research-skill/references/section-guides/) |
 | **ML/CV/NLP Examples** | 36 English guides & micro-examples (MIT-attributed pack; loaded one file at a time) | [`ml-writing-pack/examples/index.md`](./skill/overall-research-skill/references/ml-writing-pack/examples/index.md) |
 
@@ -95,6 +96,9 @@ python skill/overall-research-skill/scripts/validate_skill.py skill/overall-rese
 # Audit a manuscript (.md or .tex) for unresolved placeholders and .bib mismatches
 python skill/overall-research-skill/scripts/audit_draft.py paper.md --bib references.bib
 
+# Flag stock phrasing and sentences over 40 words (editing hints only, not an AI detector)
+python skill/overall-research-skill/scripts/style_check.py paper.md
+
 # Search free, no-key scholarly APIs (openalex | crossref | europepmc | arxiv)
 python skill/overall-research-skill/scripts/search_open_papers.py "PRISMA 2020" --source europepmc --limit 3
 
@@ -112,7 +116,7 @@ python -m unittest discover -s tests -v
 ├── .github/workflows/ci.yml             # Cross-platform CI (validator, unit tests, LF check)
 ├── .gitattributes                       # Enforces LF line endings across OSes
 ├── .gitignore                           # Excludes secrets, private/, raw-sources/, build outputs
-├── CHANGELOG.md                         # Release history (current: v1.8.0)
+├── CHANGELOG.md                         # Release history (current: v1.8.1)
 ├── CONTRIBUTING.md                      # Source, copyright, privacy, and check guidelines
 ├── LICENSE                              # MIT License (original files)
 ├── docs/user-patterns.md                # Logged personal source notes
@@ -125,8 +129,8 @@ python -m unittest discover -s tests -v
     │   └── reviewer.md                  # Independent audit & 5-dimension adversarial prompt
     ├── assets/                          # Outline, evidence matrix, research-state, cover letter, rebuttal, submission templates
     ├── evals/evals.json                 # Evaluation prompts (excluded from .skill packages)
-    ├── references/                      # 12 modules + section-guides/ + ml-writing-pack/
-    └── scripts/                         # validate_skill.py, audit_draft.py, verify_citations.py, search_open_papers.py
+    ├── references/                      # 13 modules + section-guides/ + ml-writing-pack/
+    └── scripts/                         # validate_skill.py, audit_draft.py, verify_citations.py, style_check.py, search_open_papers.py
 ```
 
 ---

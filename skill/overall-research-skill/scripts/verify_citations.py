@@ -88,7 +88,7 @@ def parse_bib(text: str) -> list[dict]:
 
 def parse_numbered(text: str) -> list[dict]:
     head = re.search(r"^#{1,6}\s*(?:\d+\.?\s*)?(?:references|bibliography)\s*$", text, re.IGNORECASE | re.MULTILINE)
-    body = text[head.end():] if head else text
+    body = re.split(r"^#{1,6}\s", text[head.end():], maxsplit=1, flags=re.MULTILINE)[0] if head else text
     refs = []
     for line in body.splitlines():
         m = NUMBERED_RE.match(line)

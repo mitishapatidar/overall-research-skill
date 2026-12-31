@@ -2,6 +2,10 @@
 
 All notable changes to `overall-research-skill` are documented here.
 
+## v1.8.1 — 2026-12-31
+- Added `references/natural-writing.md` and `scripts/style_check.py` (with `tests/test_style_check.py`) for clear, specific prose in the author's voice.
+- Fixed numbered reference parsing in `audit_draft.py` and `verify_citations.py` to stop at the next Markdown heading (so appendix numbered lists are not parsed as references).
+
 ## v1.8.0 — 2026-12-31
 - Added `references/publishing-guide.md` covering when, where, and how to publish (preprints vs. conferences vs. journals, simultaneous-submission prohibition, predatory-venue checks via `Think. Check. Submit.` / `Think. Check. Attend.`, `DOAJ`, `DBLP`, `CORE`, `Open Policy Finder`, `ORCID`, `Zenodo`, `OSF`, revision/rebuttal, and camera-ready).
 - Added `assets/cover-letter-template.md` and `assets/response-to-reviewers-template.md`.

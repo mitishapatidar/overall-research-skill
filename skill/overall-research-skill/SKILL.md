@@ -26,6 +26,8 @@ Do not skip straight to writing a full manuscript in one pass. Confirm the requi
 
 **Keep state across sessions:** for any work longer than one reply, maintain `research-state.md` in the user's project from [research-state-template.md](./assets/research-state-template.md). Read it first when resuming and update it after each gate. Without file access, give the user the updated text to save.
 
+**Natural, author-owned prose:** when drafting or revising, or when the user says the text sounds robotic or AI-written, read [natural-writing.md](./references/natural-writing.md).
+
 **First-time or unsure researchers:** read [beginner-mode.md](./references/beginner-mode.md).
 
 ### Gate 0: From Zero to a Research Question (skip if the user already has one)
@@ -106,11 +108,12 @@ Load only the reference file matching the current task.
 | `references/open-access-best-practices.md` | Distilled CC BY *PLOS Comput Biol* rules: structuring (`C–C–C`), literature reviews, reproducibility, figures |
 | `references/research-workflow-and-presentations.md` | Idea screening, 10-stage workflow, experiment/failure log, reproduction, weekly PPT/demo guide, 9 researcher links |
 | `references/beginner-mode.md` | Plain-language guidance for first-time researchers |
+| `references/natural-writing.md` | Clear, specific prose in the author's own voice; `scripts/style_check.py` flags stock phrasing |
 | `references/publishing-guide.md` | When, where, and how to publish (preprints, predatory-venue checks, DOAJ, Open Policy Finder, ORCID/Zenodo/OSF, rebuttal/camera-ready) |
 | `references/section-guides/` | 7 original per-section writing & flow guides (load only 1 needed guide per edit target) |
 | `references/ml-writing-pack/` | 36 English ML/CV/NLP section guides & micro-examples (MIT-attributed; see `ATTRIBUTION.md` & `LICENSE`) |
 | `agents/reviewer.md` | Independent rubric-based peer-review, citation-audit & 5-dimension adversarial prompt |
 | `agents/openai.yaml` | Codex UI display metadata (`display_name`, `short_description`, `default_prompt`) |
 | `assets/` | `evidence-matrix-template.md`, `outline-template.md`, `research-state-template.md`, `cover-letter-template.md`, `response-to-reviewers-template.md`, `submission-checklist-template.md` |
-| `scripts/` | `validate_skill.py` (skill/link/LF), `audit_draft.py` (placeholders + `.bib` + numbered citations), `verify_citations.py` (existence check), `search_open_papers.py` (free no-key OpenAlex/Crossref/Europe PMC/arXiv CLI) |
+| `scripts/` | `validate_skill.py` (skill/link/LF), `audit_draft.py` (placeholders + `.bib` + numbered citations), `verify_citations.py` (existence check), `style_check.py` (stock phrases + long sentences), `search_open_papers.py` (free no-key OpenAlex/Crossref/Europe PMC/arXiv CLI) |
 | `evals/` | Test prompts and assertions for verifying this skill (excluded from `.skill` package) |

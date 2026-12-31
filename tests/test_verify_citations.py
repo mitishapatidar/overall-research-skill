@@ -18,6 +18,10 @@ class VerifyCitationsTests(unittest.TestCase):
         refs = vc.parse_numbered('## References\n[1] A. B, "A long quoted title," 2020. doi:10.1000/xyz.\n')
         self.assertEqual((refs[0]["key"], refs[0]["doi"]), ("1", "10.1000/xyz"))
 
+    def test_reference_list_stops_at_next_heading(self):
+        refs = vc.parse_numbered("## References\n[1] A, Title here, 2020.\n\n## Appendix\n1. A step\n")
+        self.assertEqual([r["key"] for r in refs], ["1"])
+
     def test_doi_verified_mismatch_missing_and_offline(self):
         ref = vc.make_ref("a", "", TITLE, "10.1000/x")
         with mock.patch.object(vc, "fetch_json", return_value={"title": TITLE}):

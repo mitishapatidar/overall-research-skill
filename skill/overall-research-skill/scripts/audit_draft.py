@@ -77,7 +77,7 @@ def check_numbered(draft_text: str, suffix: str) -> dict[str, list[int]]:
             cited.update(numbers)
     if not head:
         return {**empty, "cited": sorted(cited), "no_list": sorted(cited)}
-    listed = [int(a or b) for a, b in REF_ENTRY_RE.findall(text[head.end():])]
+    listed = [int(a or b) for a, b in REF_ENTRY_RE.findall(re.split(r"^#{1,6}\s", text[head.end():], maxsplit=1, flags=re.MULTILINE)[0])]
     return {
         "cited": sorted(cited),
         "missing": sorted(cited - set(listed)),
