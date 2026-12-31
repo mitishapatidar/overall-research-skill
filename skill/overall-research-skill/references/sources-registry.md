@@ -81,6 +81,20 @@ This file tracks every public research-writing standard referenced by `overall-r
 | :--- | :--- | :--- | :--- | :--- |
 | **`references/ml-writing-pack/`** | [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) (`77e7c2c1ba06f7d71844873147665437a03aac1b`), adapted from Prof. Peng Sida's open notes ([pengsida/learning_research](https://github.com/pengsida/learning_research)) | 36 English ML/CV/NLP section guides & micro-examples | MIT License (`Copyright (c) 2026 Master-cai`) — full text in [ml-writing-pack/LICENSE](./ml-writing-pack/LICENSE) and notes in [ml-writing-pack/ATTRIBUTION.md](./ml-writing-pack/ATTRIBUTION.md) | Keep `LICENSE` and `ATTRIBUTION.md` intact (`does-my-writing-flow-source.md` excluded due to unverified PDF source license) |
 
+## Publishing, Preprints, Venue Checks & Archiving
+
+| Service / Policy | Purpose | Official URL | Note |
+| :--- | :--- | :--- | :--- |
+| **Think. Check. Submit.** | Journal & book-publisher trustworthiness checklist | https://thinkchecksubmit.org/ | Link + original summary only |
+| **Think. Check. Attend.** | Conference legitimacy checklist & checker | https://www.thinkcheckattend.org/ | Link + original summary only |
+| **DOAJ** | Peer-reviewed open-access journal directory (APC / Diamond OA filter) | https://doaj.org/ | Directory service; link only |
+| **Open Policy Finder** *(formerly Sherpa Romeo, Jisc)* | Publisher copyright, self-archiving & embargo summaries | https://openpolicyfinder.jisc.ac.uk | Verify latest policy directly on publisher site before deposit |
+| **DBLP** | Computer science conference & journal bibliography | https://dblp.org/ | Index service; link only |
+| **CORE Conference Portal** | Computing conference listings & community rankings | https://www.core.edu.au/ | Verify ranking year & scope |
+| **ICMJE Overlapping Publications & Preprints** | Preprints vs. simultaneous/duplicate submission rules | https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/overlapping-publications.html | Original summary + link |
+| **arXiv / bioRxiv / medRxiv / OSF Preprints** | Recognized open preprint repositories | https://arxiv.org / https://www.biorxiv.org / https://www.medrxiv.org / https://osf.io/preprints | Always check target journal preprint policy |
+| **ORCID / Zenodo / OSF** | Free researcher ID (`ORCID`) and citable code/data archiving (`DOI`) | https://orcid.org / https://zenodo.org / https://osf.io | Link only |
+
 ## User-Provided Sources (Pending)
 
 No user-provided documents, videos, or sample papers have been added yet.

@@ -84,8 +84,9 @@ Before calling a draft complete, run [audit_draft.py](./scripts/audit_draft.py) 
 3. **Checklist coverage:** Walk the selected reporting guideline item-by-item and mark `Covered`, `Missing`, `N/A`, or `Needs User Input`.
 4. **Submission compliance:** Confirm target venue rules for template, page limit, anonymization (if double-blind), ethics/IRB, authorship/CRediT (`ANSI/NISO Z39.104-2022`), and AI disclosure.
 
-### Gate 6: Target Formatting and Handoff
+### Gate 6: Target Formatting, Publishing & Handoff
 - Format into the requested output (Markdown, LaTeX `.tex` + `.bib`, or DOCX/Word) per [citation-and-formatting.md](./references/citation-and-formatting.md) without overriding locked venue margins/fonts (e.g., ACM `acmart`/TAPS or IEEE templates).
+- For **when, where, and how to publish** (preprint vs. conference vs. journal, avoiding predatory venues, cover letters, and rebuttal/camera-ready steps), read [publishing-guide.md](./references/publishing-guide.md) and use [cover-letter-template.md](./assets/cover-letter-template.md) / [response-to-reviewers-template.md](./assets/response-to-reviewers-template.md) when needed.
 - Deliver a short handoff list of all remaining `[INSERT ...]`, `[VERIFY ...]`, and venue-specific manual checks for the human author to resolve before submission.
 
 ## Modular File Map (Progressive Disclosure)
@@ -105,10 +106,11 @@ Load only the reference file matching the current task.
 | `references/open-access-best-practices.md` | Distilled CC BY *PLOS Comput Biol* rules: structuring (`C–C–C`), literature reviews, reproducibility, figures |
 | `references/research-workflow-and-presentations.md` | Idea screening, 10-stage workflow, experiment/failure log, reproduction, weekly PPT/demo guide, 9 researcher links |
 | `references/beginner-mode.md` | Plain-language guidance for first-time researchers |
+| `references/publishing-guide.md` | When, where, and how to publish (preprints, predatory-venue checks, DOAJ, Open Policy Finder, ORCID/Zenodo/OSF, rebuttal/camera-ready) |
 | `references/section-guides/` | 7 original per-section writing & flow guides (load only 1 needed guide per edit target) |
 | `references/ml-writing-pack/` | 36 English ML/CV/NLP section guides & micro-examples (MIT-attributed; see `ATTRIBUTION.md` & `LICENSE`) |
 | `agents/reviewer.md` | Independent rubric-based peer-review, citation-audit & 5-dimension adversarial prompt |
 | `agents/openai.yaml` | Codex UI display metadata (`display_name`, `short_description`, `default_prompt`) |
-| `assets/` | `evidence-matrix-template.md`, `outline-template.md`, `submission-checklist-template.md` |
+| `assets/` | `evidence-matrix-template.md`, `outline-template.md`, `research-state-template.md`, `cover-letter-template.md`, `response-to-reviewers-template.md`, `submission-checklist-template.md` |
 | `scripts/` | `validate_skill.py` (skill/link/LF), `audit_draft.py` (placeholders + `.bib` + numbered citations), `verify_citations.py` (existence check), `search_open_papers.py` (free no-key OpenAlex/Crossref/Europe PMC/arXiv CLI) |
 | `evals/` | Test prompts and assertions for verifying this skill (excluded from `.skill` package) |

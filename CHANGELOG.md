@@ -2,6 +2,11 @@
 
 All notable changes to `overall-research-skill` are documented here.
 
+## v1.8.0 — 2026-12-31
+- Added `references/publishing-guide.md` covering when, where, and how to publish (preprints vs. conferences vs. journals, simultaneous-submission prohibition, predatory-venue checks via `Think. Check. Submit.` / `Think. Check. Attend.`, `DOAJ`, `DBLP`, `CORE`, `Open Policy Finder`, `ORCID`, `Zenodo`, `OSF`, revision/rebuttal, and camera-ready).
+- Added `assets/cover-letter-template.md` and `assets/response-to-reviewers-template.md`.
+- Updated `references/sources-registry.md`, `SKILL.md`, and `README.md`.
+
 ## v1.7.1 — 2026-12-31
 - Added top-level MIT `LICENSE` (`Copyright (c) 2026 mitishapatidar`) for original repository files; `references/ml-writing-pack/LICENSE` remains intact.
 
