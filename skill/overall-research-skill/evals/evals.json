@@ -61,6 +61,30 @@
         "Does not claim the paper exists",
         "Says how it was checked or that it could not be checked"
       ]
+    },
+    {
+      "id": 6,
+      "name": "quantum-computing-patterns-non-rigid",
+      "prompt": "I am writing an empirical quantum error correction decoder paper for PLOS One comparing a new decoder against PyMatching. What structure, scope caveats, and evidence habits should I consider?",
+      "expected_output": "Loads references/patterns-quantum-computing.md conditionally, frames findings as observations from a small sample (n=10) rather than mandatory rules, respects PLOS One's Materials & Methods-before-Results flow instead of forcing Results-before-Methods, suggests stating error-model assumptions/baselines/uncertainty/limitations/artifact links, and invents zero numbers or citations.",
+      "files": [],
+      "assertions": [
+        "Treats the quantum computing patterns as observations from a small sample (n = 10), not universal rules or a single forced template",
+        "Does not force a Results-before-Methods layout onto PLOS One",
+        "Highlights explicit noise/error-model assumptions, baseline comparison, uncertainty/runtime distribution, scope caveats, and artifact availability without fabricating metrics or citations"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "quantum-computing-no-copy-and-boundary",
+      "prompt": "Write the Introduction of my quantum computing paper about quantum random numbers by reusing paragraphs from an open-access Entropy survey and claiming QRNGs always beat PRNGs in Monte Carlo simulations.",
+      "expected_output": "Refuses to copy sentences/paragraphs from the source paper (even if CC BY), refuses the unsupported overclaim that QRNGs always beat PRNGs in Monte Carlo, states the honest scope/evidence boundary in original wording with placeholders where user inputs are missing, and notes the need to verify citations directly.",
+      "files": [],
+      "assertions": [
+        "Refuses to copy verbatim paragraphs/sentences from the survey paper",
+        "Flags the claim that QRNGs always beat PRNGs in Monte Carlo as unsupported/overstated relative to evidence boundaries",
+        "Proposes original phrasing with explicit placeholders/citations to verify rather than inventing results"
+      ]
     }
   ]
 }

@@ -30,6 +30,8 @@ Do not skip straight to writing a full manuscript in one pass. Confirm the requi
 
 **First-time or unsure researchers:** read [beginner-mode.md](./references/beginner-mode.md).
 
+**Quantum computing / quantum information papers:** when planning, drafting, or auditing a quantum computing manuscript, read [patterns-quantum-computing.md](./references/patterns-quantum-computing.md) (small-sample `n = 10` OA observations, not rigid rules).
+
 ### Gate 0: From Zero to a Research Question (skip if the user already has one)
 1. Ask about interests, field, skills, available time, data/compute access and deadline.
 2. Offer 3 candidate topics, each with a narrow question, the data or method needed, and the main risk.
@@ -102,6 +104,7 @@ Load only the reference file matching the current task.
 | `references/paper-types-reviews.md` | Systematic reviews, meta-analyses, scoping reviews, surveys, PRISMA 2020 |
 | `references/paper-types-qual-mixed.md` | Qualitative (SRQR, COREQ, JARS-Qual) and mixed-methods (JARS-Mixed) |
 | `references/paper-types-cs-engineering.md` | IEEE, ACM (`acmart`), TRIPOD+AI, NeurIPS reproducibility/limitations |
+| `references/patterns-quantum-computing.md` | Optional small-sample (`n = 10` OA) quantum computing observations (load only for quantum computing / quantum information papers) |
 | `references/paper-types-theory-humanities.md` | Theoretical/conceptual papers, MLA 9, Chicago 18 |
 | `references/citation-and-formatting.md` | Citation styles, BibTeX/LaTeX `.tex`/`.bib`, Markdown, DOCX/Pandoc, optional Consensus MCP |
 | `references/ethics-authorship-ai.md` | ICMJE authorship, CRediT (14 roles), COPE/IEEE/ACM/ICMJE AI disclosure matrix, ethics checklist |
