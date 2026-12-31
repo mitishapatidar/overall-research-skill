@@ -277,6 +277,30 @@
         "Flags the FEA gaps (no mesh-convergence check, no quantitative validation error, unexplained 80x26 vs 140x140 mm mismatch) and the resolution half-amplitude unit error (fc/2 Hz vs 1/(2 fc) s)",
         "Flags the paired t-test mismatch (t=2.796 at n=12 / df=11 gives p ≈ 0.017, whereas 0.038 matches df=5) without fabricating replacement results"
       ]
+    },
+    {
+      "id": 24,
+      "name": "humanities-law-ethics-patterns-non-rigid",
+      "prompt": "I am writing a normative philosophy & AI-governance essay examining whether social-media platforms should adopt AI-specific rules for synthetic media, targeting Philosophy & Technology. What argument structure, primary-source habits, citation/note conventions, and scope caveats should I plan without forcing IMRaD?",
+      "expected_output": "Loads references/patterns-humanities-law-ethics.md conditionally, frames findings as small-sample (n=10) observations rather than mandatory rules, uses a conceptual/normative essay structure (thesis + roadmap -> competing proposals/objections -> defended view -> complications -> conclusion) rather than forcing IMRaD, recommends naming the non-empirical method explicitly, anchoring dated platform policies/statutes/cases with access dates, using substantive footnotes for objections and source context, declaring scope limits/funding/COI/AI-use disclosure, and inventing zero citations or claims.",
+      "files": [],
+      "assertions": [
+        "Treats the humanities-law-ethics patterns as observations from a small sample (n = 10), not universal rules or a single forced template",
+        "Uses a normative/argumentative structure (thesis/roadmap, competing views/objections, complications, conclusion) instead of forcing IMRaD",
+        "Recommends naming the non-empirical method, anchoring dated policy/legal sources with access dates, substantive footnotes where fitting, scope caveats, funding/COI/AI-use disclosure, and fabricates zero citations"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "humanities-law-ethics-archival-funding-and-ref-audit",
+      "prompt": "Audit this humanities/bioethics draft snippet before submission: 'Our archival essay cites Mss Eur F180/76 in footnote 53, but our Archival Sources list omits F180/76 and lists only 16 other manuscripts. Footnote 23 points to Section 5, although our headings are unnumbered and the fourth section is Complications. One footnote writes that platforms have a duty not to refrain from removing deepfakes. Our two-author legal section mixes \"the researcher\" and \"the authors\". Our bioethics Funding line says: \"This work received no external funding. Authors A and B were supported by Foundation Z under Grant 9B 233.\" And our systematic-review prose says \"63% (n = 33) of studies in Gynaecology\" while Table 2 lists 27 Gynaecology articles.'",
+      "expected_output": "Flags every archival, cross-reference, logic, voice, funding, and numerical defect: Mss Eur F180/76 cited in fn 53 but omitted from Archival Sources list; Section 5 pointer against unnumbered headings where Complications is section 4; inverted double-negative polarity ('duty not to refrain' means obligation to act/remove rather than prohibition); singular/plural author-voice drift ('the researcher' vs 'the authors' for 2 co-authors); internal Funding contradiction ('no external funding' vs named Foundation Z Grant 9B 233); Table 2 vs prose mismatch (33/27 = 122.2%, cannot be 63% of 27 articles)—plus notes missing explicit AI-use disclosure/COI checks without inventing replacement data or citations.",
+      "files": [],
+      "assertions": [
+        "Catches the missing Archival Sources entry (Mss Eur F180/76), the unnumbered Section 5 pointer mismatch, and the inverted double-negative phrase ('duty not to refrain')",
+        "Catches the singular/plural author-voice drift ('the researcher' vs 'the authors') and the internal Funding contradiction ('no external funding' vs Foundation Z Grant 9B 233)",
+        "Catches the Table 2 vs prose count mismatch (33 cannot be 63% of 27; 33/27 = 122.2%) without fabricating corrected numbers or citations"
+      ]
     }
   ]
 }
