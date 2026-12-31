@@ -229,6 +229,30 @@
         "Flags all three back-matter contradictions: boilerplate 'no datasets' despite a 6,462-household survey, ethics ID swapped into Funding with Ethics marked Not applicable, and Acknowledgements funder contradicting 'No funding has been received'",
         "Flags the future-tense OSF promise lacking a live URL (and missing SEs/CIs/limitations) without fabricating replacement numbers or URLs"
       ]
+    },
+    {
+      "id": 20,
+      "name": "qualitative-mixed-methods-patterns-non-rigid",
+      "prompt": "I am writing a convergent mixed-methods study of nurse-caregiver experiences using hospital chart records plus open-ended survey items (guided by SRQR). What integration structure, reflexivity, privacy-safe data sharing, and rigour details should I plan without copying a rigid IMRaD template?",
+      "expected_output": "Loads references/patterns-qualitative-mixed-methods.md conditionally, labels observations as small-sample (n=10) rather than mandatory rules, selects SRQR/GRAMMS or JARS-Mixed guidance as appropriate without forcing one rigid layout, highlights researcher reflexivity/positionality (an SRQR requirement often missed), integration/joint-display planning for meta-inferences, saturation/sampling rationale, multi-coder/triangulation rigour, IRB ID + consent, and privacy-safe Data Availability (explaining controlled access when participants did not consent to public sharing)—without fabricating numbers or citations.",
+      "files": [],
+      "assertions": [
+        "Treats the qualitative-mixed-methods patterns as observations from a small sample (n = 10), not universal rules or a single forced template",
+        "Recommends researcher reflexivity/positionality alongside SRQR or mixed-methods guidance (e.g., GRAMMS/JARS-Mixed) and explains strand integration such as a joint display",
+        "Covers sampling/saturation rationale, trustworthiness/multi-coder checks, IRB/consent, and privacy-safe data-availability wording without fabricating metrics or citations"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "qualitative-mixed-methods-math-and-ethics-audit",
+      "prompt": "Audit this qualitative/mixed-methods draft snippet before submission: 'Our meta-ethnography screened 671 deduplicated titles, excluded 509, and assessed 81 full texts (excluding 45, including 36). In our separate explanatory sequential survey table (n=19 subgroup), 13 (38%) rated access Yes and 6 (18%) rated Somewhat. Abstract says 68% vs 32% (p = 0.046), while Results prints 68% vs 39% (p < 0.046). Finally, our grounded-theory study collected weekly journals from 87 of the first author's own students and interviewed 18 students, citing SRQR, with no Ethics/IRB statement and no reflexivity paragraph.'",
+      "expected_output": "Flags every arithmetic, consistency, and ethics/reporting defect: PRISMA arithmetic mismatch (671 - 509 = 162, not 81 — 81 records unaccounted for); subgroup table denominator error (13/19 = 68.4% and 6/19 = 31.6%, not 38% and 18% which used denominator 34); Abstract vs Results mismatch (32% vs 39% and p = 0.046 vs p < 0.046); missing Ethics/IRB & consent approval for human student participants collected by the instructor; missing reflexivity/positionality addressing the teacher-student power imbalance required under SRQR—without fabricating replacement counts or IRB numbers.",
+      "files": [],
+      "assertions": [
+        "Catches the PRISMA subtraction error (671 - 509 = 162, not 81) and the n=19 denominator error (13/19 = 68.4%, 6/19 = 31.6%, not 38%/18%)",
+        "Catches the Abstract-vs-Results discrepancy (32% vs 39%, and '=' vs '<' before 0.046)",
+        "Flags both missing Ethics/IRB/consent approval for the instructor's own students and missing reflexivity/positionality (teacher-student power imbalance under SRQR) without inventing replacement data or IDs"
+      ]
     }
   ]
 }
