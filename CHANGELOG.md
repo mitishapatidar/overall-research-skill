@@ -2,6 +2,14 @@
 
 All notable changes to `overall-research-skill` are documented here.
 
+## v1.9.0 — 2026-12-31
+- Added 10 evidence-based, small-sample (`n = 10` per field, **100 verified full-text OA papers total**) pattern guides under `skill/overall-research-skill/references/patterns-*.md` and matching per-paper audit tables/defect logs under `docs/paper-analysis/`:
+  - `quantum-computing` (`f0883d0`), `climate-carbon` (`f11fd60`), `carbon-dmrv-chm` (`1ea66d5`), `cs-ai-ml` (`501b7cc`), `biomedical-clinical` (`2dffc71`), `life-sciences-bio` (`deed539`), `social-sciences-economics` (`2615249`), `qualitative-mixed-methods` (`687abf7`), `engineering-physics-materials` (`85e3102`), `humanities-law-ethics` (`9b3f1fa`).
+- Linked all 10 guides conditionally from `SKILL.md` (progressive disclosure, labeled small-sample observations rather than rigid templates).
+- Added 20 new evaluation prompts (`id: 6–25`, 25 total) in `evals/evals.json` and added `tests/test_evals_json.py` to enforce schema and sequential IDs in CI.
+- Added non-blocking QA warning checks to `scripts/audit_draft.py` (with unit tests) and a Cross-Field Real-Defect QA Pass to `agents/reviewer.md`, grounded in recurring defects caught across the 100-paper audit (`funding_contradiction`, `data_boilerplate_conflict`, `duplicate_credit_role`, `unit_exponent_check`, `unnumbered_section_ref`).
+- Synced `README.md` with the 10 pattern guides, `docs/paper-analysis/`, and 25 evals, and added `CITATION.cff` (`CFF 1.2.0`).
+
 ## v1.8.1 — 2026-12-31
 - Added `references/natural-writing.md` and `scripts/style_check.py` (with `tests/test_style_check.py`) for clear, specific prose in the author's voice.
 - Fixed numbered reference parsing in `audit_draft.py` and `verify_citations.py` to stop at the next Markdown heading (so appendix numbered lists are not parsed as references).

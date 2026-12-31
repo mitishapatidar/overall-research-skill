@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: overall-research-skill
+message: "If you use this skill or its open-access paper audit tables in your research workflow, please cite it using the metadata below."
+type: software
+authors:
+  - alias: mitishapatidar
+repository-code: "https://github.com/mitishapatidar/overall-research-skill"
+url: "https://github.com/mitishapatidar/overall-research-skill"
+license: MIT
+version: 1.9.0
+date-released: "2026-12-31"
+keywords:
+  - academic-writing
+  - ai-agent-skill
+  - citation-verification
+  - research-paper-writing
+  - prisma
+  - scientific-writing

@@ -21,7 +21,7 @@ flowchart LR
     G5 --> G6["Gate 6: Format & Handoff"]
 
     subgraph LoadOnDemand["Progressive Disclosure (Load Only What Is Needed)"]
-        R1["references/*.md (13 modules)"]
+        R1["references/*.md (13 core + 10 OA pattern guides)"]
         R2["section-guides/ (7 original)"]
         R3["ml-writing-pack/ (36 MIT English)"]
         A1["agents/reviewer.md + assets/"]
@@ -56,6 +56,23 @@ flowchart LR
 | **ML/CV/NLP Examples** | 36 English guides & micro-examples (MIT-attributed pack; loaded one file at a time) | [`ml-writing-pack/examples/index.md`](./skill/overall-research-skill/references/ml-writing-pack/examples/index.md) |
 
 *(Restricted/copyrighted external standards such as APA 7, MLA 9, Chicago 18, SRQR, COREQ, and publisher policies are summarized in original wording with official links—see [`sources-registry.md`](./skill/overall-research-skill/references/sources-registry.md).)*
+
+## Field-Specific Open-Access Pattern Guides (`100` Verified Full-Text Papers)
+
+> **Small-sample note:** Each guide below distills patterns seen in at least 4 of 10 peer-reviewed open-access papers read in full and verified with `scripts/verify_citations.py` (`10/10 VERIFIED` per field). They are **observations from small samples (`n = 10`), not universal rules or rigid templates**. Full per-paper tables, verification logs, and real QA defects live in [`docs/paper-analysis/`](./docs/paper-analysis/).
+
+| Field | Pattern Guide (Conditional Load) | Full-Text Audit Log |
+| :--- | :--- | :--- |
+| **Quantum Computing** | [`patterns-quantum-computing.md`](./skill/overall-research-skill/references/patterns-quantum-computing.md) | [`quantum-computing.md`](./docs/paper-analysis/quantum-computing.md) |
+| **Climate & Carbon Credits** | [`patterns-climate-carbon.md`](./skill/overall-research-skill/references/patterns-climate-carbon.md) | [`climate-carbon.md`](./docs/paper-analysis/climate-carbon.md) |
+| **Carbon dMRV, CHM & Platforms** | [`patterns-carbon-dmrv-chm.md`](./skill/overall-research-skill/references/patterns-carbon-dmrv-chm.md) | [`carbon-dmrv-chm.md`](./docs/paper-analysis/carbon-dmrv-chm.md) |
+| **CS, AI & Machine Learning** | [`patterns-cs-ai-ml.md`](./skill/overall-research-skill/references/patterns-cs-ai-ml.md) | [`cs-ai-ml.md`](./docs/paper-analysis/cs-ai-ml.md) |
+| **Biomedical & Clinical** | [`patterns-biomedical-clinical.md`](./skill/overall-research-skill/references/patterns-biomedical-clinical.md) | [`biomedical-clinical.md`](./docs/paper-analysis/biomedical-clinical.md) |
+| **Life Sciences, Genomics & Ecology** | [`patterns-life-sciences-bio.md`](./skill/overall-research-skill/references/patterns-life-sciences-bio.md) | [`life-sciences-bio.md`](./docs/paper-analysis/life-sciences-bio.md) |
+| **Social Sciences, Econ & Policy** | [`patterns-social-sciences-economics.md`](./skill/overall-research-skill/references/patterns-social-sciences-economics.md) | [`social-sciences-economics.md`](./docs/paper-analysis/social-sciences-economics.md) |
+| **Qualitative & Mixed Methods** | [`patterns-qualitative-mixed-methods.md`](./skill/overall-research-skill/references/patterns-qualitative-mixed-methods.md) | [`qualitative-mixed-methods.md`](./docs/paper-analysis/qualitative-mixed-methods.md) |
+| **Engineering, Physics & Materials** | [`patterns-engineering-physics-materials.md`](./skill/overall-research-skill/references/patterns-engineering-physics-materials.md) | [`engineering-physics-materials.md`](./docs/paper-analysis/engineering-physics-materials.md) |
+| **Humanities, Law & Ethics** | [`patterns-humanities-law-ethics.md`](./skill/overall-research-skill/references/patterns-humanities-law-ethics.md) | [`humanities-law-ethics.md`](./docs/paper-analysis/humanities-law-ethics.md) |
 
 ---
 
@@ -116,20 +133,23 @@ python -m unittest discover -s tests -v
 ├── .github/workflows/ci.yml             # Cross-platform CI (validator, unit tests, LF check)
 ├── .gitattributes                       # Enforces LF line endings across OSes
 ├── .gitignore                           # Excludes secrets, private/, raw-sources/, build outputs
-├── CHANGELOG.md                         # Release history (current: v1.8.1)
+├── CHANGELOG.md                         # Release history (current: v1.9.0)
+├── CITATION.cff                         # GitHub citation metadata (CFF 1.2.0)
 ├── CONTRIBUTING.md                      # Source, copyright, privacy, and check guidelines
 ├── LICENSE                              # MIT License (original files)
-├── docs/user-patterns.md                # Logged personal source notes
+├── docs/
+│   ├── paper-analysis/                  # 10 field audit tables (100 verified OA full texts)
+│   └── user-patterns.md                 # Logged personal source notes
 ├── examples/zero-to-paper.md            # Gate 0 -> Gate 6 example prompt flow
-├── tests/                               # Stdlib unittest suite for scripts
+├── tests/                               # Stdlib unittest suite (scripts + evals.json schema)
 └── skill/overall-research-skill/
     ├── SKILL.md                         # Core principles, Gates 0-6, Output Contract, router
     ├── agents/
     │   ├── openai.yaml                  # Codex display metadata
-    │   └── reviewer.md                  # Independent audit & 5-dimension adversarial prompt
+    │   └── reviewer.md                  # Independent audit, cross-field QA & 5-dimension prompt
     ├── assets/                          # Outline, evidence matrix, research-state, cover letter, rebuttal, submission templates
-    ├── evals/evals.json                 # Evaluation prompts (excluded from .skill packages)
-    ├── references/                      # 13 modules + section-guides/ + ml-writing-pack/
+    ├── evals/evals.json                 # 25 evaluation prompts (excluded from .skill packages)
+    ├── references/                      # 23 modules (13 core + 10 OA pattern guides) + section-guides/ + ml-writing-pack/
     └── scripts/                         # validate_skill.py, audit_draft.py, verify_citations.py, style_check.py, search_open_papers.py
 ```
 

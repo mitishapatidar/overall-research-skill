@@ -101,6 +101,30 @@ class AuditDraftTests(unittest.TestCase):
             self.assertEqual(proc.returncode, 1, proc.stderr)
             self.assertEqual(json.loads(proc.stdout)["numbered"]["missing"], [7])
 
+    def test_qa_warnings_are_non_blocking_and_ignore_code(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            draft = pathlib.Path(tmp) / "qa.md"
+            draft.write_text(
+                "## Introduction\n"
+                "We surveyed n = 42 participants; see Section 5 for details.\n"
+                "Conductivity was >10^-4 S cm and `>10^-4 S cm`.\n"
+                "```\nThis work received no external funding. Supported by Grant XYZ123.\n```\n"
+                "## Funding\n"
+                "This work received no external funding. Supported by Grant AB123.\n"
+                "Author A: Formal analysis, Formal analysis.\n"
+                "No datasets were generated or analysed.\n",
+                encoding="utf-8",
+            )
+            proc = run_audit(draft, None, ["--json"])
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            rep = json.loads(proc.stdout)
+            kinds = [w["kind"] for w in rep["warnings"]]
+            self.assertEqual(kinds.count("funding_contradiction"), 1)
+            self.assertEqual(kinds.count("duplicate_credit_role"), 1)
+            self.assertEqual(kinds.count("unit_exponent_check"), 1)
+            self.assertEqual(kinds.count("data_boilerplate_conflict"), 1)
+            self.assertEqual(kinds.count("unnumbered_section_ref"), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

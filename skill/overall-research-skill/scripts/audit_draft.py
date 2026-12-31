@@ -36,6 +36,20 @@ NON_CITE_BIB_TYPES = {"comment", "preamble", "string"}
 FENCED_CODE_RE = re.compile(r"```.*?```", re.DOTALL)
 INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
 
+CREDIT_ROLES = (
+    r"Conceptualization|Data curation|Formal analysis|Funding acquisition|Investigation|"
+    r"Methodology|Project administration|Resources|Software|Supervision|Validation|"
+    r"Visualization|Writing\s*[-\u2013\u2014]\s*original draft|Writing\s*[-\u2013\u2014]\s*review\s*(?:&|and)\s*editing"
+)
+DUP_CREDIT_RE = re.compile(rf"\b({CREDIT_ROLES})\s*,\s*\1\b", re.IGNORECASE)
+FUNDING_NONE_RE = re.compile(r"\b(?:no external funding|no funding (?:has been |was )?received|received no funding)\b", re.IGNORECASE)
+FUNDING_GRANT_RE = re.compile(r"\b(?:supported by|funded by|grant\s+(?:no\.?\s*|id\s*)?[A-Z0-9][A-Z0-9\-/]{2,})\b", re.IGNORECASE)
+DATA_NONE_RE = re.compile(r"\bno datasets? (?:were|was) generated or analys(?:ed|ized)\b", re.IGNORECASE)
+EMPIRICAL_SAMPLE_RE = re.compile(r"\b(?:survey|participants?|households?|patients?|interviews?|cohort|randomized|n\s*=\s*\d+)\b", re.IGNORECASE)
+UNIT_SCM_RE = re.compile(r"\bS\s*cm(?![\^\-\u207b\u00b9\u22120-9])")
+HEADING_RE = re.compile(r"^#{2,4}\s+(.+)$", re.MULTILINE)
+SECTION_NUM_REF_RE = re.compile(r"\b(?:Section|Sect\.)\s+\d+\b")
+
 
 def strip_markdown_code(text: str) -> str:
     """Replace fenced and inline code blocks with spaces, preserving line count."""
@@ -121,16 +135,43 @@ def extract_draft_citations(draft_text: str, suffix: str) -> list[str]:
     return sorted(found)
 
 
+def find_qa_warnings(draft_text: str, suffix: str) -> list[dict[str, object]]:
+    """Warning-only checks derived from recurring defects in 100 full-text OA papers."""
+    text = strip_markdown_code(draft_text) if suffix.lower() in {".md", ".markdown"} else draft_text
+    warnings: list[dict[str, object]] = []
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        if FUNDING_NONE_RE.search(line) and FUNDING_GRANT_RE.search(line):
+            warnings.append({"line": lineno, "kind": "funding_contradiction", "message": "Line says no funding received while also naming a funder/grant."})
+        for match in DUP_CREDIT_RE.finditer(line):
+            warnings.append({"line": lineno, "kind": "duplicate_credit_role", "message": f"Duplicated CRediT role: {match.group(0)}"})
+        for match in UNIT_SCM_RE.finditer(line):
+            warnings.append({"line": lineno, "kind": "unit_exponent_check", "message": "Possible missing exponent on 'S cm' (check if conductivity should be S cm^-1)."})
+    if DATA_NONE_RE.search(text) and EMPIRICAL_SAMPLE_RE.search(text):
+        line_no = next((i for i, l in enumerate(text.splitlines(), 1) if DATA_NONE_RE.search(l)), 1)
+        warnings.append({"line": line_no, "kind": "data_boilerplate_conflict", "message": "Draft uses 'no datasets generated or analysed' boilerplate while mentioning empirical sample terms."})
+    if suffix.lower() in {".md", ".markdown"}:
+        headings = [h.strip() for h in HEADING_RE.findall(text)]
+        if len(headings) >= 2 and not any(re.match(r"^\d+[\.\s]", h) for h in headings):
+            for lineno, line in enumerate(text.splitlines(), start=1):
+                match = SECTION_NUM_REF_RE.search(line)
+                if match:
+                    warnings.append({"line": lineno, "kind": "unnumbered_section_ref", "message": f"'{match.group(0)}' references a numbered section, but headings appear unnumbered."})
+    return warnings
+
+
 def audit(draft_path: Path, bib_path: Path | None) -> dict[str, object]:
     draft_text = draft_path.read_text(encoding="utf-8-sig")
     placeholders = find_placeholders(draft_text)
     cited_keys = extract_draft_citations(draft_text, draft_path.suffix)
+    qa_warnings = find_qa_warnings(draft_text, draft_path.suffix)
 
     report: dict[str, object] = {
         "draft": str(draft_path),
         "bib": str(bib_path) if bib_path else None,
         "placeholder_count": len(placeholders),
         "placeholders": placeholders,
+        "warning_count": len(qa_warnings),
+        "warnings": qa_warnings,
         "cited_key_count": len(cited_keys),
         "cited_keys": cited_keys,
         "missing_in_bib": [],
@@ -174,6 +215,9 @@ def print_text_report(report: dict[str, object]) -> None:
         print(f"Placeholders in bib: {report.get('bib_placeholder_count', 0)}")
         for item in report.get("bib_placeholders", []):  # type: ignore[union-attr]
             print(f"  bib L{item['line']} [{item['kind']}] {item['match']}")
+    print(f"QA warnings (non-blocking): {report['warning_count']}")
+    for item in report["warnings"]:  # type: ignore[union-attr]
+        print(f"  L{item['line']} [{item['kind']}] {item['message']}")
 
 
 def main() -> int:

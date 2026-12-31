@@ -35,6 +35,12 @@ Evaluate a draft research paper **independently** from the author/drafter person
    - Check citation style consistency (no mixing IEEE/APA/MLA/Chicago).
    - Check paragraph flow (one idea per paragraph, topic sentence up front, frozen terminology, zero ambiguous pronouns) — see [paragraph-flow.md](../references/section-guides/paragraph-flow.md).
    - Flag redundant repetition between prose and tables, undefined acronyms/symbols, weak transitions, and vague filler prose (e.g., "plays a crucial role", "extensive experiments show" without citing numbers).
+6. **Cross-Field Real-Defect QA Pass (`BLOCKER` / `MAJOR`)** *(derived from recurring defects audited in `docs/paper-analysis/`)*
+   - **Math & consistency:** Verify every point estimate lies inside its CI, table rows/percentages sum to stated `n`, PRISMA flow arithmetic reconciles, `t`-test `p` matches `df = n − 1`, and Abstract numbers match Results/Discussion/Tables.
+   - **Units, reagents & terminology:** Catch missing exponents (`S cm` vs `S cm⁻¹`), wrong physical quantities (diffusivity vs conductivity, `fc/2` Hz vs `1/(2 fc)` s), swapped labels (`CEI` vs `SEI`, `PVA` vs `PVC`), or contradictory material properties (direct vs indirect bandgap).
+   - **Back-matter contradictions:** Catch `"no datasets generated or analysed"` on empirical samples, `"no external funding"` next to a named grant, duplicated CRediT roles, singular/plural author-voice drift, and future-tense repository promises without live URLs.
+   - **Cross-reference integrity:** Verify every cited `Fig.`/`Table`/panel, footnote archival call number (against the archival sources list), and `Section N` pointer (against actual numbered headings).
+   - **Human-subjects & disclosure gaps:** Flag missing IRB/consent on living human studies (including robotics/HCI user tests and instructor-student data), missing reflexivity where qualitative standards require it, and missing AI-use disclosure checks.
 
 ## Five-Dimension Adversarial Rejection-Risk Check
 
