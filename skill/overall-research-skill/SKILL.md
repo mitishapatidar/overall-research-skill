@@ -46,6 +46,8 @@ Do not skip straight to writing a full manuscript in one pass. Confirm the requi
 
 **Qualitative & mixed-methods papers:** when planning, drafting, or auditing semi-structured interviews, focus groups, thematic analysis, phenomenology/IPA, ethnography, grounded theory, explanatory/convergent mixed methods, or qualitative evidence synthesis (QES), read [patterns-qualitative-mixed-methods.md](./references/patterns-qualitative-mixed-methods.md) (small-sample `n = 10` OA observations, not rigid rules).
 
+**Engineering, physics, energy & materials papers:** when planning, drafting, or auditing experimental physics/device studies, materials fabrication & characterization, robotics systems/user studies, FEA/FEM/FDTD/DFT simulations, metrology/uncertainty models, solar/battery studies, or technical reviews, read [patterns-engineering-physics-materials.md](./references/patterns-engineering-physics-materials.md) (small-sample `n = 10` OA observations, not rigid rules).
+
 ### Gate 0: From Zero to a Research Question (skip if the user already has one)
 1. Ask about interests, field, skills, available time, data/compute access and deadline.
 2. Offer 3 candidate topics, each with a narrow question, the data or method needed, and the main risk.
@@ -126,6 +128,7 @@ Load only the reference file matching the current task.
 | `references/patterns-life-sciences-bio.md` | Optional small-sample (`n = 10` OA) life-sciences, genomics & ecology observations (load only for wet-lab, bio-benchmark, ecology, conservation, or genome data papers) |
 | `references/patterns-social-sciences-economics.md` | Optional small-sample (`n = 10` OA) social-sciences, economics, education & policy observations (load only for RCT/quasi-exp/DiD/IV, observational, mixed-methods eval, or review papers) |
 | `references/patterns-qualitative-mixed-methods.md` | Optional small-sample (`n = 10` OA) qualitative & mixed-methods observations (load only for interview, focus-group, ethnography, IPA, grounded-theory, MM, or QES papers) |
+| `references/patterns-engineering-physics-materials.md` | Optional small-sample (`n = 10` OA) engineering, physics, energy & materials observations (load only for device, materials, robotics, FEA/sim, metrology, or tech-review papers) |
 | `references/paper-types-theory-humanities.md` | Theoretical/conceptual papers, MLA 9, Chicago 18 |
 | `references/citation-and-formatting.md` | Citation styles, BibTeX/LaTeX `.tex`/`.bib`, Markdown, DOCX/Pandoc, optional Consensus MCP |
 | `references/ethics-authorship-ai.md` | ICMJE authorship, CRediT (14 roles), COPE/IEEE/ACM/ICMJE AI disclosure matrix, ethics checklist |

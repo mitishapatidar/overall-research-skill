@@ -253,6 +253,30 @@
         "Catches the Abstract-vs-Results discrepancy (32% vs 39%, and '=' vs '<' before 0.046)",
         "Flags both missing Ethics/IRB/consent approval for the instructor's own students and missing reflexivity/positionality (teacher-student power imbalance under SRQR) without inventing replacement data or IDs"
       ]
+    },
+    {
+      "id": 22,
+      "name": "engineering-physics-materials-patterns-non-rigid",
+      "prompt": "I am drafting a robotics system paper with custom lightweight hardware, ROS/Gazebo simulation, and a 12-volunteer teleoperation user study comparing our wearable interface against a gamepad. What section structure, validation details, ethics requirements, and reproducibility artifacts should I include?",
+      "expected_output": "Loads references/patterns-engineering-physics-materials.md conditionally, frames findings as small-sample (n=10) observations rather than mandatory rules, permits system-paper layouts (Hardware -> Software -> Experimental results) instead of forcing rigid IMRaD, flags mandatory IRB/ethics approval and informed consent for the 12 human volunteers, recommends matched baseline/task randomization, exact hardware/software versions, paired test df/effect sizes/CIs/SDs, open CAD/code/data repository links, and honest scope caveats—without fabricating metrics or citations.",
+      "files": [],
+      "assertions": [
+        "Treats the engineering-physics-materials patterns as observations from a small sample (n = 10), not universal rules or a single forced template",
+        "Allows a robotics system layout (e.g., Hardware, Software, Experimental Results) instead of forcing a single IMRaD order",
+        "Flags IRB/ethics approval and informed consent for the 12 human participants alongside matched baseline comparisons, statistical df/spread/CIs, pinned hardware/software specs, and open code/CAD/data archiving without fabricating metrics or citations"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "engineering-physics-materials-unit-fea-and-stats-audit",
+      "prompt": "Audit this materials/engineering draft snippet before submission: 'Our coating exhibits high Li-ion conductivity (>10^-4 S cm, and 10^-5 cm^2 s^-1) and protects the cathode electrolyte interphase (SEI). We used a wide direct-bandgap GaP substrate (indirect Eg = 2.26 eV). Our ABAQUS FEA model (80x26x10 mm vs 140x140x10 mm experimental plate, 57,260 elements, no mesh study) showed good agreement with experiment, and our resolution uncertainty half-amplitude is fc/2 (where fc is sampling frequency). In our n=12 paired t-test, t = 2.796 gave p = 0.038.'",
+      "expected_output": "Flags every unit, physics, modeling, and statistical defect: S cm is missing ^-1 (should be S cm^-1); cm^2 s^-1 is a diffusivity unit, not conductivity; cathode electrolyte interphase is CEI, not SEI; GaP cannot be both wide direct-bandgap and indirect Eg = 2.26 eV; FEA omits mesh-independence/convergence check, quantitative validation error (RMSE/thermocouple), and explanation for the 80x26 vs 140x140 mm substrate mismatch; resolution uncertainty half-amplitude should be 1/(2 fc) seconds rather than fc/2 Hz; paired t-test with n=12 (df=11) at t=2.796 yields two-sided p ≈ 0.017, not 0.038 (which corresponds to df=5)—without inventing replacement data.",
+      "files": [],
+      "assertions": [
+        "Catches the unit and terminology errors: missing ^-1 on S cm, cm^2 s^-1 diffusivity mislabeled as conductivity, CEI mislabeled as SEI, and direct vs indirect GaP bandgap contradiction",
+        "Flags the FEA gaps (no mesh-convergence check, no quantitative validation error, unexplained 80x26 vs 140x140 mm mismatch) and the resolution half-amplitude unit error (fc/2 Hz vs 1/(2 fc) s)",
+        "Flags the paired t-test mismatch (t=2.796 at n=12 / df=11 gives p ≈ 0.017, whereas 0.038 matches df=5) without fabricating replacement results"
+      ]
     }
   ]
 }
