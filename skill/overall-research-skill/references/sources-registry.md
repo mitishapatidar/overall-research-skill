@@ -88,4 +88,4 @@ No user-provided documents, videos, or sample papers have been added yet.
 When analyzing user-supplied materials later:
 1. Keep raw private or copyrighted files inside `raw-sources/` or `private/` (gitignored).
 2. Log non-sensitive source metadata (short label, type, year/date, what general pattern was extracted—never private text or unpublished data) in this section once reviewed.
-3. Write distilled, generalizable patterns into `references/user-patterns.md` when created.
+3. Write distilled, generalizable patterns into `docs/user-patterns.md` at the repo root.

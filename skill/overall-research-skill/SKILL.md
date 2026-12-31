@@ -7,8 +7,6 @@ description: Comprehensive, evidence-grounded workflow for planning, structuring
 
 An evidence-grounded, modular workflow for planning, drafting, reviewing, and formatting research papers without fabricating data or citations.
 
-> **Build status:** `v1.6.0` — core workflow, 11 reference modules, 7 original multi-discipline section guides (`references/section-guides/`), 36 MIT-attributed English ML/CV/NLP reference templates & micro-examples (`references/ml-writing-pack/`), independent 5-dimension reviewer prompt + Codex metadata, 3 starter templates, 3 stdlib Python scripts (incl. free no-key `search_open_papers.py`), unit tests, CI, and `evals/evals.json`.
-
 ## Core Principles (Why These Rules Exist)
 
 1. **Zero fabrication:** Never invent citations, DOIs, authors, publication years, quotes, sample sizes, datasets, experimental results, p-values, confidence intervals, or figures. LLMs confidently produce plausible but false references and metrics, which causes desk rejection, retraction, or academic misconduct. Whenever source data is missing, insert an explicit placeholder (`[INSERT RESULT]`, `[INSERT DATA]`, or `[VERIFY CITATION]`).
@@ -23,6 +21,18 @@ An evidence-grounded, modular workflow for planning, drafting, reviewing, and fo
 ## End-to-End Workflow (Gated Stages)
 
 Do not skip straight to writing a full manuscript in one pass. Confirm the required inputs at each gate so errors do not compound downstream.
+
+**Stop at the end of every gate:** summarize what was decided, ask the user to approve it, and do not start the next gate until they do.
+
+**Keep state across sessions:** for any work longer than one reply, maintain `research-state.md` in the user's project from [research-state-template.md](./assets/research-state-template.md). Read it first when resuming and update it after each gate. Without file access, give the user the updated text to save.
+
+**First-time or unsure researchers:** read [beginner-mode.md](./references/beginner-mode.md).
+
+### Gate 0: From Zero to a Research Question (skip if the user already has one)
+1. Ask about interests, field, skills, available time, data/compute access and deadline.
+2. Offer 3 candidate topics, each with a narrow question, the data or method needed, and the main risk.
+3. Search real literature for the chosen topic (`scripts/search_open_papers.py` or web search) and record only works that were actually returned.
+4. State the gap as a hypothesis to test, not a proven fact, then check feasibility with the user.
 
 ### Gate 1: Scope and Target Selection
 *(If still choosing a topic, running experiments, reproducing baselines, or preparing a progress deck/demo, also consult [research-workflow-and-presentations.md](./references/research-workflow-and-presentations.md).)*
@@ -68,6 +78,7 @@ Identify and confirm before outlining:
 
 ### Gate 5: Verification, Citation Audit, and Review
 Before calling a draft complete, run [audit_draft.py](./scripts/audit_draft.py) (when Python is available), perform an independent review using [reviewer.md](./agents/reviewer.md), and finish [submission-checklist-template.md](./assets/submission-checklist-template.md):
+0. **Existence check:** run [verify_citations.py](./scripts/verify_citations.py) on the `.bib` or numbered reference list. Resolve every `MISMATCH` and `NOT_FOUND`; report `UNCHECKED` as not verified. Existence does not prove the source supports the claim, so read the source for that.
 1. **Citation integrity:** Every in-text citation maps to a reference entry and vice versa; metadata (authors, year, title, venue, DOI/URL) is verified from a primary source or marked `[VERIFY]`.
 2. **Claim-to-evidence check:** No number, causal verb, or generalization goes beyond the evidence matrix.
 3. **Checklist coverage:** Walk the selected reporting guideline item-by-item and mark `Covered`, `Missing`, `N/A`, or `Needs User Input`.
@@ -79,25 +90,25 @@ Before calling a draft complete, run [audit_draft.py](./scripts/audit_draft.py) 
 
 ## Modular File Map (Progressive Disclosure)
 
-Load only the reference file matching the current task once it is marked `[ready]`.
+Load only the reference file matching the current task.
 
-| Path | Purpose | Status |
-| :--- | :--- | :--- |
-| `references/sources-registry.md` | Verified official guideline URLs, editions, license/redistribution status, and user-provided sources | `[ready]` |
-| `references/paper-types-imrad-empirical.md` | Original empirical, CONSORT 2025, STROBE, ARRIVE 2.0, APA 7 JARS-Quant | `[ready]` |
-| `references/paper-types-reviews.md` | Systematic reviews, meta-analyses, scoping reviews, surveys, PRISMA 2020 | `[ready]` |
-| `references/paper-types-qual-mixed.md` | Qualitative (SRQR, COREQ, JARS-Qual) and mixed-methods (JARS-Mixed) | `[ready]` |
-| `references/paper-types-cs-engineering.md` | IEEE, ACM (`acmart`), TRIPOD+AI, NeurIPS reproducibility/limitations | `[ready]` |
-| `references/paper-types-theory-humanities.md` | Theoretical/conceptual papers, MLA 9, Chicago 18 | `[ready]` |
-| `references/citation-and-formatting.md` | Citation styles, BibTeX/LaTeX `.tex`/`.bib`, Markdown, DOCX/Pandoc, optional Consensus MCP | `[ready]` |
-| `references/ethics-authorship-ai.md` | ICMJE authorship, CRediT (14 roles), COPE/IEEE/ACM/ICMJE AI disclosure matrix, ethics checklist | `[ready]` |
-| `references/open-access-best-practices.md` | Distilled CC BY *PLOS Comput Biol* rules: structuring (`C–C–C`), literature reviews, reproducibility, figures | `[ready]` |
-| `references/research-workflow-and-presentations.md` | Idea screening, 10-stage workflow, experiment/failure log, reproduction, weekly PPT/demo guide, 9 researcher links | `[ready]` |
-| `references/user-patterns.md` | Patterns extracted strictly from user-supplied docs, videos, and papers | `[active — 2 notes logged]` |
-| `references/section-guides/` | 7 original per-section writing & flow guides (load only 1 needed guide per edit target) | `[ready]` |
-| `references/ml-writing-pack/` | 36 English ML/CV/NLP section guides & micro-examples (MIT-attributed; see `ATTRIBUTION.md` & `LICENSE`) | `[ready]` |
-| `agents/reviewer.md` | Independent rubric-based peer-review, citation-audit & 5-dimension adversarial prompt | `[ready]` |
-| `agents/openai.yaml` | Codex UI display metadata (`display_name`, `short_description`, `default_prompt`) | `[ready]` |
-| `assets/` | `evidence-matrix-template.md`, `outline-template.md`, `submission-checklist-template.md` | `[ready]` |
-| `scripts/` | `validate_skill.py` (skill/link/LF), `audit_draft.py` (placeholders + `.bib`), `search_open_papers.py` (free no-key OpenAlex/Crossref/Europe PMC/arXiv CLI) | `[ready]` |
-| `evals/` | Test prompts and assertions for verifying this skill (excluded from `.skill` package) | `[ready]` |
+| Path | Purpose |
+| :--- | :--- |
+| `references/sources-registry.md` | Verified official guideline URLs, editions, license/redistribution status, and user-provided sources |
+| `references/paper-types-imrad-empirical.md` | Original empirical, CONSORT 2025, STROBE, ARRIVE 2.0, APA 7 JARS-Quant |
+| `references/paper-types-reviews.md` | Systematic reviews, meta-analyses, scoping reviews, surveys, PRISMA 2020 |
+| `references/paper-types-qual-mixed.md` | Qualitative (SRQR, COREQ, JARS-Qual) and mixed-methods (JARS-Mixed) |
+| `references/paper-types-cs-engineering.md` | IEEE, ACM (`acmart`), TRIPOD+AI, NeurIPS reproducibility/limitations |
+| `references/paper-types-theory-humanities.md` | Theoretical/conceptual papers, MLA 9, Chicago 18 |
+| `references/citation-and-formatting.md` | Citation styles, BibTeX/LaTeX `.tex`/`.bib`, Markdown, DOCX/Pandoc, optional Consensus MCP |
+| `references/ethics-authorship-ai.md` | ICMJE authorship, CRediT (14 roles), COPE/IEEE/ACM/ICMJE AI disclosure matrix, ethics checklist |
+| `references/open-access-best-practices.md` | Distilled CC BY *PLOS Comput Biol* rules: structuring (`C–C–C`), literature reviews, reproducibility, figures |
+| `references/research-workflow-and-presentations.md` | Idea screening, 10-stage workflow, experiment/failure log, reproduction, weekly PPT/demo guide, 9 researcher links |
+| `references/beginner-mode.md` | Plain-language guidance for first-time researchers |
+| `references/section-guides/` | 7 original per-section writing & flow guides (load only 1 needed guide per edit target) |
+| `references/ml-writing-pack/` | 36 English ML/CV/NLP section guides & micro-examples (MIT-attributed; see `ATTRIBUTION.md` & `LICENSE`) |
+| `agents/reviewer.md` | Independent rubric-based peer-review, citation-audit & 5-dimension adversarial prompt |
+| `agents/openai.yaml` | Codex UI display metadata (`display_name`, `short_description`, `default_prompt`) |
+| `assets/` | `evidence-matrix-template.md`, `outline-template.md`, `submission-checklist-template.md` |
+| `scripts/` | `validate_skill.py` (skill/link/LF), `audit_draft.py` (placeholders + `.bib` + numbered citations), `verify_citations.py` (existence check), `search_open_papers.py` (free no-key OpenAlex/Crossref/Europe PMC/arXiv CLI) |
+| `evals/` | Test prompts and assertions for verifying this skill (excluded from `.skill` package) |

@@ -170,7 +170,10 @@ def search_europepmc(query: str, limit: int, year_min: int | None) -> list[dict[
 
 
 def search_arxiv(query: str, limit: int, year_min: int | None) -> list[dict[str, object]]:
-    params = {"search_query": f"all:{query}", "start": "0", "max_results": str(limit)}
+    search = f"all:{query}"
+    if year_min is not None:
+        search = f"({search}) AND submittedDate:[{year_min}01010000 TO 299912312359]"
+    params = {"search_query": search, "start": "0", "max_results": str(limit)}
     xml_text = http_get(f"https://export.arxiv.org/api/query?{urllib.parse.urlencode(params)}")
     root = ET.fromstring(xml_text)
     records: list[dict[str, object]] = []

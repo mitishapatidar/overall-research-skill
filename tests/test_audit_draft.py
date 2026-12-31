@@ -93,6 +93,14 @@ class AuditDraftTests(unittest.TestCase):
             self.assertEqual(rep["duplicate_bib_keys"], ["smith2024llm"])
             self.assertEqual(rep["unused_in_bib"], ["unused2023old"])
 
+    def test_numbered_citation_missing_from_list_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            draft = pathlib.Path(tmp) / "ieee.md"
+            draft.write_text("Known [1]. Unknown [7], see [link](x).\n\n## References\n[1] A. B, Title, 2025.\n", encoding="utf-8")
+            proc = run_audit(draft, None, ["--json"])
+            self.assertEqual(proc.returncode, 1, proc.stderr)
+            self.assertEqual(json.loads(proc.stdout)["numbered"]["missing"], [7])
+
 
 if __name__ == "__main__":
     unittest.main()

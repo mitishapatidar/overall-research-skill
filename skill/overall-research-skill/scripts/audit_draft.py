@@ -54,6 +54,39 @@ def find_placeholders(text: str) -> list[dict[str, object]]:
     return findings
 
 
+REF_HEADING_RE = re.compile(r"^#{1,6}\s*(?:\d+\.?\s*)?(?:references|bibliography)\s*$", re.IGNORECASE | re.MULTILINE)
+REF_ENTRY_RE = re.compile(r"^\s*(?:[-*]\s*)?(?:\[(\d+)\]|(\d+)\.)\s+\S", re.MULTILINE)
+NUM_CITE_RE = re.compile(r"(?<![\w\]])\[(\d{1,3}(?:\s*[,\-\u2013]\s*\d{1,3})*)\](?![(\[:])")
+
+
+def check_numbered(draft_text: str, suffix: str) -> dict[str, list[int]]:
+    """Match IEEE-style [n] markers against the numbered reference list (Markdown only)."""
+    empty: dict[str, list[int]] = {"cited": [], "missing": [], "unused": [], "duplicate": [], "no_list": []}
+    if suffix.lower() not in {".md", ".markdown"}:
+        return empty
+    text = strip_markdown_code(draft_text)
+    head = REF_HEADING_RE.search(text)
+    body = text[: head.start()] if head else text
+    cited: set[int] = set()
+    for match in NUM_CITE_RE.finditer(body):
+        numbers: list[int] = []
+        for part in match.group(1).split(","):
+            ends = [int(x) for x in re.split(r"[\-\u2013]", part)]
+            numbers.extend(range(ends[0], ends[-1] + 1))
+        if 0 not in numbers:
+            cited.update(numbers)
+    if not head:
+        return {**empty, "cited": sorted(cited), "no_list": sorted(cited)}
+    listed = [int(a or b) for a, b in REF_ENTRY_RE.findall(text[head.end():])]
+    return {
+        "cited": sorted(cited),
+        "missing": sorted(cited - set(listed)),
+        "unused": sorted(set(listed) - cited),
+        "duplicate": sorted(n for n, c in Counter(listed).items() if c > 1),
+        "no_list": [],
+    }
+
+
 def extract_bib_keys(bib_text: str) -> tuple[list[str], list[str]]:
     keys: list[str] = []
     for match in BIB_ENTRY_RE.finditer(bib_text):
@@ -103,6 +136,7 @@ def audit(draft_path: Path, bib_path: Path | None) -> dict[str, object]:
         "missing_in_bib": [],
         "unused_in_bib": [],
         "duplicate_bib_keys": [],
+        "numbered": check_numbered(draft_text, draft_path.suffix),
     }
 
     if bib_path is not None:
@@ -129,6 +163,10 @@ def print_text_report(report: dict[str, object]) -> None:
     for item in report["placeholders"]:  # type: ignore[union-attr]
         print(f"  L{item['line']} [{item['kind']}] {item['match']}")
     print(f"Cited keys detected: {report['cited_key_count']}")
+    numbered = report["numbered"]
+    if numbered["cited"] or numbered["unused"]:  # type: ignore[index]
+        for label, values in numbered.items():  # type: ignore[union-attr]
+            print(f"Numbered {label}: {values}")
     if report["bib"]:
         print(f"Duplicate .bib keys: {report['duplicate_bib_keys']}")
         print(f"Missing in .bib:     {report['missing_in_bib']}")
@@ -168,6 +206,9 @@ def main() -> int:
         or len(report["missing_in_bib"]) > 0  # type: ignore[arg-type]
         or len(report["duplicate_bib_keys"]) > 0  # type: ignore[arg-type]
         or report.get("bib_placeholder_count", 0) > 0  # type: ignore[operator]
+        or len(report["numbered"]["missing"]) > 0  # type: ignore[index]
+        or len(report["numbered"]["duplicate"]) > 0  # type: ignore[index]
+        or (args.fail_on_unused and len(report["numbered"]["unused"]) > 0)  # type: ignore[index]
         or (args.fail_on_unused and len(report["unused_in_bib"]) > 0)  # type: ignore[arg-type]
     )
     return 1 if has_issues else 0

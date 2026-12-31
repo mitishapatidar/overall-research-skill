@@ -59,7 +59,13 @@ flowchart LR
 
 ## Quick Start
 
-Run commands from the repository root.
+Check that references exist:
+
+```bash
+python skill/overall-research-skill/scripts/verify_citations.py references.bib
+```
+
+See [examples/zero-to-paper.md](./examples/zero-to-paper.md). Install by running the matching command from the repository root:
 
 | Agent / Tool | Install Path / Setup |
 | :--- | :--- |
@@ -105,18 +111,20 @@ python -m unittest discover -s tests -v
 ├── .github/workflows/ci.yml             # Cross-platform CI (validator, unit tests, LF check)
 ├── .gitattributes                       # Enforces LF line endings across OSes
 ├── .gitignore                           # Excludes secrets, private/, raw-sources/, build outputs
-├── CHANGELOG.md                         # Release history (current: v1.6.0)
+├── CHANGELOG.md                         # Release history (current: v1.7.0)
 ├── CONTRIBUTING.md                      # Source, copyright, privacy, and check guidelines
+├── docs/user-patterns.md                # Logged personal source notes
+├── examples/zero-to-paper.md            # Gate 0 -> Gate 6 example prompt flow
 ├── tests/                               # Stdlib unittest suite for scripts
 └── skill/overall-research-skill/
-    ├── SKILL.md                         # Core principles, 6 gates, Output Contract, router
+    ├── SKILL.md                         # Core principles, Gates 0-6, Output Contract, router
     ├── agents/
     │   ├── openai.yaml                  # Codex display metadata
     │   └── reviewer.md                  # Independent audit & 5-dimension adversarial prompt
-    ├── assets/                          # Evidence matrix, outline, and submission checklists
+    ├── assets/                          # Evidence matrix, outline, research-state, submission templates
     ├── evals/evals.json                 # Evaluation prompts (excluded from .skill packages)
     ├── references/                      # 11 modules + section-guides/ + ml-writing-pack/
-    └── scripts/                         # validate_skill.py, audit_draft.py, search_open_papers.py
+    └── scripts/                         # validate_skill.py, audit_draft.py, verify_citations.py, search_open_papers.py
 ```
 
 ---

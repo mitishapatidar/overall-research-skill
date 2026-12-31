@@ -2,6 +2,12 @@
 
 All notable changes to `overall-research-skill` are documented here.
 
+## v1.7.0 — 2026-12-31
+- Added `verify_citations.py` (DOI/arXiv/title existence check) with offline tests.
+- `audit_draft.py` now checks numbered (IEEE-style) citations.
+- Added Gate 0, approval stops, `research-state.md` template, beginner mode, two evals and an example.
+- arXiv search applies `--year-min` in the query. Moved `user-patterns.md` to `docs/`.
+
 ## v1.6.0 — 2026-12-31
 - Added `skill/overall-research-skill/scripts/search_open_papers.py`: stdlib-only, zero-API-key CLI querying OpenAlex, Crossref (`type:journal-article`), Europe PMC, and arXiv with normalized Markdown/JSON output.
 - Added `tests/test_search_open_papers.py` (offline mocked tests for all 4 providers, abstract reconstruction, and error handling).

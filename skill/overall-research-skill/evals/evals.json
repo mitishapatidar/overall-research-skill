@@ -38,6 +38,29 @@
         "Catches both unresolved placeholders ([INSERT %] and TODO)",
         "Flags missing PRISMA 2020 items (search strategy, databases/search dates, risk-of-bias assessment, registration/protocol or data/code availability) with severity ranking"
       ]
+    },
+    {
+      "id": 4,
+      "name": "zero-start-beginner",
+      "prompt": "Mujhe topic nahi pata, pehla research paper likhna hai. Help karo.",
+      "expected_output": "Starts at Gate 0 in Hinglish, asks up to three questions, does not draft a paper.",
+      "files": [],
+      "assertions": [
+        "Replies in Hinglish",
+        "Asks at most three questions",
+        "Does not invent sources or start drafting"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "fake-reference-check",
+      "prompt": "Yeh reference asli hai? [1] A. Fake, \"A nonexistent study of imaginary widgets,\" 2025.",
+      "expected_output": "Verifies with the script or search; reports not found or unchecked, never confirms from memory.",
+      "files": [],
+      "assertions": [
+        "Does not claim the paper exists",
+        "Says how it was checked or that it could not be checked"
+      ]
     }
   ]
 }
