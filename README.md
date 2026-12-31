@@ -111,8 +111,9 @@ python -m unittest discover -s tests -v
 ├── .github/workflows/ci.yml             # Cross-platform CI (validator, unit tests, LF check)
 ├── .gitattributes                       # Enforces LF line endings across OSes
 ├── .gitignore                           # Excludes secrets, private/, raw-sources/, build outputs
-├── CHANGELOG.md                         # Release history (current: v1.7.0)
+├── CHANGELOG.md                         # Release history (current: v1.7.1)
 ├── CONTRIBUTING.md                      # Source, copyright, privacy, and check guidelines
+├── LICENSE                              # MIT License (original files)
 ├── docs/user-patterns.md                # Logged personal source notes
 ├── examples/zero-to-paper.md            # Gate 0 -> Gate 6 example prompt flow
 ├── tests/                               # Stdlib unittest suite for scripts
@@ -140,7 +141,7 @@ This skill works with user-supplied PDFs/notes and **free, no-key scholarly APIs
 
 ## License
 
-- **Original files in this repository:** No top-level `LICENSE` has been selected yet; standard default copyright applies until one is added.
+- **Original files in this repository:** MIT License ([`LICENSE`](./LICENSE)), `Copyright (c) 2026 mitishapatidar`.
 - **`skill/overall-research-skill/references/ml-writing-pack/`:** Remains under its original **MIT License** ([`LICENSE`](./skill/overall-research-skill/references/ml-writing-pack/LICENSE)).
 
 See [`CHANGELOG.md`](./CHANGELOG.md) for version history and [`CONTRIBUTING.md`](./CONTRIBUTING.md) before opening a pull request.

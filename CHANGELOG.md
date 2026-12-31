@@ -2,6 +2,9 @@
 
 All notable changes to `overall-research-skill` are documented here.
 
+## v1.7.1 — 2026-12-31
+- Added top-level MIT `LICENSE` (`Copyright (c) 2026 mitishapatidar`) for original repository files; `references/ml-writing-pack/LICENSE` remains intact.
+
 ## v1.7.0 — 2026-12-31
 - Added `verify_citations.py` (DOI/arXiv/title existence check) with offline tests.
 - `audit_draft.py` now checks numbered (IEEE-style) citations.
