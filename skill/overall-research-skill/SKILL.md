@@ -40,6 +40,8 @@ Do not skip straight to writing a full manuscript in one pass. Confirm the requi
 
 **Biomedical & clinical research papers:** when planning, drafting, or auditing an RCT, cohort, case-control, diagnostic-accuracy, clinical-ML prediction, trial-protocol, or clinical systematic-review manuscript, read [patterns-biomedical-clinical.md](./references/patterns-biomedical-clinical.md) (small-sample `n = 10` OA observations, not rigid rules).
 
+**Life sciences, genomics, ecology & environmental-science papers:** when planning, drafting, or auditing a wet-lab/CRISPR, evolutionary review, genomics benchmark, microbiome/ecology, conservation/eDNA, genome-assembly data descriptor, or bio-standards manuscript, read [patterns-life-sciences-bio.md](./references/patterns-life-sciences-bio.md) (small-sample `n = 10` OA observations, not rigid rules).
+
 ### Gate 0: From Zero to a Research Question (skip if the user already has one)
 1. Ask about interests, field, skills, available time, data/compute access and deadline.
 2. Offer 3 candidate topics, each with a narrow question, the data or method needed, and the main risk.
@@ -117,6 +119,7 @@ Load only the reference file matching the current task.
 | `references/patterns-carbon-dmrv-chm.md` | Optional small-sample (`n = 10` OA) dMRV, CHM, digital-platform & algorithm-role observations (load only for CHM / LiDAR-biomass / dMRV / trading-system papers) |
 | `references/patterns-cs-ai-ml.md` | Optional small-sample (`n = 10` OA) CS, AI & ML observations (load only for empirical ML, systems, LLM-eval, software, or CS survey papers) |
 | `references/patterns-biomedical-clinical.md` | Optional small-sample (`n = 10` OA) biomedical & clinical observations (load only for RCT, observational, diagnostic, clinical-ML, protocol, or clinical SR papers) |
+| `references/patterns-life-sciences-bio.md` | Optional small-sample (`n = 10` OA) life-sciences, genomics & ecology observations (load only for wet-lab, bio-benchmark, ecology, conservation, or genome data papers) |
 | `references/paper-types-theory-humanities.md` | Theoretical/conceptual papers, MLA 9, Chicago 18 |
 | `references/citation-and-formatting.md` | Citation styles, BibTeX/LaTeX `.tex`/`.bib`, Markdown, DOCX/Pandoc, optional Consensus MCP |
 | `references/ethics-authorship-ai.md` | ICMJE authorship, CRediT (14 roles), COPE/IEEE/ACM/ICMJE AI disclosure matrix, ethics checklist |

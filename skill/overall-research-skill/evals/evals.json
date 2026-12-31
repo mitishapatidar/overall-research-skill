@@ -181,6 +181,30 @@
         "Flags temporal/prediction-window leakage (24h features with 70% day-1 AKI onset) and clarifies that later admissions from a training hospital are temporal validation, not independent geographic external validation",
         "Refuses the 'zero chance of overfitting' overclaim and flags missing 95% CIs, calibration, or TRIPOD+AI reporting without fabricating replacement figures"
       ]
+    },
+    {
+      "id": 16,
+      "name": "life-sciences-bio-patterns-non-rigid",
+      "prompt": "We are preparing a Genome Biology benchmark comparing 6 computational methods for correcting sequencing batch bias across public datasets. What structure, reproducibility artifacts, QC checks, and reporting habits should we plan?",
+      "expected_output": "Loads references/patterns-life-sciences-bio.md conditionally, labels observations as small-sample (n=10) rather than universal rules, respects Genome Biology's Results-before-Methods layout rather than forcing rigid IMRaD, recommends persistent code/data archiving (GitHub + Zenodo DOI/license), pinned versions/QC thresholds, multi-dataset evaluation, bias-vs-signal-distortion metrics, explicit funding/COI/CRediT, and scope caveats—without fabricating metrics or citations.",
+      "files": [],
+      "assertions": [
+        "Treats the life-sciences-bio patterns as observations from a small sample (n = 10), not universal rules or a single forced template",
+        "Allows Results-before-Methods for Genome Biology rather than forcing a single IMRaD order",
+        "Highlights persistent code/data archives (e.g., Zenodo/GitHub/accession IDs), pinned software versions/QC thresholds, distortion-vs-correction checks, and funding/COI/CRediT without fabricating metrics or citations"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "life-sciences-bio-unit-and-consistency-audit",
+      "prompt": "Audit this conservation eDNA & landscape-ecology draft snippet: 'In Methods we filtered seawater through 22 um membranes, while Results showed 100% detection on 0.22 um membranes. Survey scores from 19 volunteers were tested with 11 unadjusted parametric t-tests, and Fig 3 error bars show +/-1 SE with a 95% CI. Of 101 forest polygons, 78 (77.2%) are outside protected areas and 18 (17.8%) are inside; total area was 886,486 ha in Results and 881,071 ha in Discussion.'",
+      "expected_output": "Flags every numerical, unit, and statistical defect: 100-fold pore-size mismatch (22 um vs 0.22 um), unadjusted multiple t-tests on small-n (19) ordinal/Likert survey data, confusion between +/-1 SE error bars and a 95% CI, protected-area polygon counts summing to 96/101 (95.0%, 5 polygons / 5.0% unaccounted for), and total area mismatch (886,486 ha vs 881,071 ha, 5,415 ha difference)—without inventing replacement data.",
+      "files": [],
+      "assertions": [
+        "Catches the 100-fold filter pore-size mismatch (22 um vs 0.22 um) and the total area mismatch (886,486 ha vs 881,071 ha)",
+        "Catches the missing 5 polygons (78 + 18 = 96 of 101; 77.2% + 17.8% = 95.0%)",
+        "Flags unadjusted multiple parametric t-tests on n = 19 survey data and the conflation of +/-1 SE error bars with a 95% CI without fabricating corrected numbers"
+      ]
     }
   ]
 }
